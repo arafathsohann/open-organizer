@@ -70,6 +70,8 @@ import org.fossify.messages.models.Conversation
 import org.fossify.messages.models.Events
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.SearchResult
+import org.fossify.messages.organizer.OrganizerFolder
+import org.fossify.messages.organizer.OrganizerFolderClassifier
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -83,6 +85,8 @@ class MainActivity : SimpleActivity() {
     private var storedFontSize = 0
     private var lastSearchedText = ""
     private var bus: EventBus? = null
+    private var selectedOrganizerFolder = OrganizerFolder.ALL
+    private var loadedConversations = arrayListOf<Conversation>()
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
 
@@ -92,6 +96,7 @@ class MainActivity : SimpleActivity() {
         setContentView(binding.root)
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
+        setupOrganizerFolders()
         refreshMenuItems()
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.conversationsList))
@@ -399,6 +404,34 @@ class MainActivity : SimpleActivity() {
         return currAdapter as ConversationsAdapter
     }
 
+    private fun setupOrganizerFolders() {
+        val tabs = listOf(
+            binding.organizerAll to OrganizerFolder.ALL,
+            binding.organizerPersonal to OrganizerFolder.PERSONAL,
+            binding.organizerTransactions to OrganizerFolder.TRANSACTIONS,
+            binding.organizerPromotions to OrganizerFolder.PROMOTIONS,
+            binding.organizerStarred to OrganizerFolder.STARRED,
+        )
+        tabs.forEach { (view, folder) ->
+            view.setOnClickListener {
+                selectedOrganizerFolder = folder
+                tabs.forEach { (tabView, tabFolder) -> tabView.isSelected = tabFolder == folder }
+                setupConversations(ArrayList(loadedConversations))
+            }
+            view.isSelected = folder == selectedOrganizerFolder
+        }
+    }
+
+    private fun conversationsInSelectedFolder(conversations: List<Conversation>): ArrayList<Conversation> {
+        return conversations.filter { conversation ->
+            when (selectedOrganizerFolder) {
+                OrganizerFolder.ALL -> true
+                OrganizerFolder.STARRED -> config.pinnedConversations.contains(conversation.threadId.toString())
+                else -> OrganizerFolderClassifier.classify(conversation.snippet) == selectedOrganizerFolder
+            }
+        }.toCollection(ArrayList())
+    }
+
     private fun setupConversations(
         conversations: ArrayList<Conversation>,
         cached: Boolean = false,
@@ -409,6 +442,8 @@ class MainActivity : SimpleActivity() {
                     config.pinnedConversations.contains(it.threadId.toString())
                 }.thenByDescending { it.date }
             ).toMutableList() as ArrayList<Conversation>
+        loadedConversations = sortedConversations
+        val visibleConversations = conversationsInSelectedFolder(sortedConversations)
 
         if (cached && config.appRunCount == 1) {
             // there are no cached conversations on the first run so we show the
@@ -416,12 +451,12 @@ class MainActivity : SimpleActivity() {
             showOrHideProgress(conversations.isEmpty())
         } else {
             showOrHideProgress(false)
-            showOrHidePlaceholder(conversations.isEmpty())
+            showOrHidePlaceholder(visibleConversations.isEmpty())
         }
 
         try {
             getOrCreateConversationsAdapter().apply {
-                updateConversations(sortedConversations) {
+                updateConversations(visibleConversations) {
                     if (!cached) {
                         showOrHidePlaceholder(currentList.isEmpty())
                     }
@@ -445,8 +480,11 @@ class MainActivity : SimpleActivity() {
     private fun showOrHidePlaceholder(show: Boolean) {
         binding.conversationsFastscroller.beGoneIf(show)
         binding.noConversationsPlaceholder.beVisibleIf(show)
-        binding.noConversationsPlaceholder.text = getString(R.string.no_conversations_found)
-        binding.noConversationsPlaceholder2.beVisibleIf(show)
+        binding.noConversationsPlaceholder.text = getString(
+            if (loadedConversations.isNotEmpty() && selectedOrganizerFolder != OrganizerFolder.ALL) R.string.organizer_empty_folder
+            else R.string.no_conversations_found
+        )
+        binding.noConversationsPlaceholder2.beVisibleIf(show && loadedConversations.isEmpty())
     }
 
     private fun fadeOutSearch() {

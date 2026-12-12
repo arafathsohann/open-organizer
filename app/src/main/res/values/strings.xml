@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_launcher_name">Messages</string>
+    <string name="app_launcher_name">Open Organizer</string>
+    <string name="organizer_all">All</string>
+    <string name="organizer_personal">Personal</string>
+    <string name="organizer_transactions">Transactions</string>
+    <string name="organizer_promotions">Promotions</string>
+    <string name="organizer_starred">Starred</string>
+    <string name="organizer_empty_folder">No conversations in this folder</string>
     <string name="type_a_message">Type a message…</string>
     <string name="message_not_sent_short">Message not sent</string>
     <string name="message_not_sent_touch_retry">Not sent. Touch to retry.</string>

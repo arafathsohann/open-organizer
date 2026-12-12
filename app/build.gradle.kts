@@ -115,7 +115,8 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    // Keep the source/R/BuildConfig namespace stable while assigning this fork its own app ID.
+    namespace = "org.fossify.messages"
 
     lint {
         checkReleaseBuilds = false
@@ -153,4 +154,5 @@ dependencies {
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
+    testImplementation("junit:junit:4.13.2")
 }

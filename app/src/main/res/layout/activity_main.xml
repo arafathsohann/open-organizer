@@ -29,11 +29,35 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
+                <HorizontalScrollView
+                    android:id="@+id/organizer_folder_scroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:fillViewport="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/organizer_folder_tabs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/activity_margin"
+                        android:paddingEnd="@dimen/activity_margin">
+
+                        <TextView android:id="@+id/organizer_all" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="8dp" android:background="@drawable/organizer_folder_chip" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/organizer_all" android:textColor="@color/organizer_folder_text" />
+                        <TextView android:id="@+id/organizer_personal" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="8dp" android:background="@drawable/organizer_folder_chip" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/organizer_personal" android:textColor="@color/organizer_folder_text" />
+                        <TextView android:id="@+id/organizer_transactions" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="8dp" android:background="@drawable/organizer_folder_chip" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/organizer_transactions" android:textColor="@color/organizer_folder_text" />
+                        <TextView android:id="@+id/organizer_promotions" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginEnd="8dp" android:background="@drawable/organizer_folder_chip" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/organizer_promotions" android:textColor="@color/organizer_folder_text" />
+                        <TextView android:id="@+id/organizer_starred" android:layout_width="wrap_content" android:layout_height="40dp" android:background="@drawable/organizer_folder_chip" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/organizer_starred" android:textColor="@color/organizer_folder_text" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
                 <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/conversations_progress_bar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
+                    android:layout_below="@id/organizer_folder_scroll"
                     android:indeterminate="true"
                     android:visibility="gone"
                     app:hideAnimationBehavior="outward"
@@ -46,6 +70,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
+                    android:layout_below="@id/organizer_folder_scroll"
                     android:layout_marginTop="@dimen/bigger_margin"
                     android:alpha="0.8"
                     android:gravity="center"
@@ -72,7 +97,8 @@
                 <com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
                     android:id="@+id/conversations_fastscroller"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="match_parent"
+                    android:layout_below="@id/organizer_folder_scroll">
 
                     <org.fossify.commons.views.MyRecyclerView
                         android:id="@+id/conversations_list"
