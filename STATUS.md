@@ -15,9 +15,12 @@ the same turn as any change that adds, removes, or finishes a feature — see
 - Rebranded strings/app id: `app_name` → "Open Organizer", `app_launcher_name` →
   "Open Organizer" (debug: "Open Organizer Debug"), `package_name` /
   `APP_ID` → `org.openorganizer.sms`. Kotlin namespace intentionally left as
-  `org.fossify.messages` (see DECISION.md). **Not yet done:** app icon/branding
-  assets, store listing text, CHANGELOG/README rewritten for Open Organizer (README
-  and graphics are still Fossify's as-forked).
+  `org.fossify.messages` (see DECISION.md). Root `README.md` rewritten for Open
+  Organizer; Fossify's CI (`.github/`), release tooling (`.fossify/`, `CHANGELOG.md`),
+  contribution docs (`CODEOWNERS`, `CONTRIBUTING.md`), and Play/F-Droid publishing
+  assets (`fastlane/`, `graphics/`, `Gemfile*`) were removed as not applicable to
+  this fork (12 December 2026). **Not yet done:** app icon/branding assets, store
+  listing text for Open Organizer itself.
 
 ## Implemented
 
