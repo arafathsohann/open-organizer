@@ -1,0 +1,21 @@
+# CLAUDE.md
+
+Read [AGENTS.md](AGENTS.md) first — it holds the repo facts, code layout, build
+commands, and conventions that apply to any agent working in this fork. Everything
+there applies here too.
+
+Claude-specific notes:
+
+- Treat `reference/` (decompiled-APK trees `1.0.32/`, `1304.0.1/`, and `SOURCE-MAP.md`)
+  as read-only reference, not code to port verbatim — see AGENTS.md's "Workspace
+  context". There is no `kotlin-rewrite/` anymore; it was deleted once this fork
+  superseded it (see DECISION.md) — don't suggest reviving or referencing it.
+- When asked to add an organizer feature, check [STATUS.md](STATUS.md) first so work
+  isn't duplicated or built against an assumption (e.g. "MMS already works", "backup
+  is automatic") that doesn't hold in this fork.
+- After any change here, update STATUS.md's "Implemented" / "Not yet implemented"
+  lists in the same turn — it is the source of truth for what actually exists, and it
+  goes stale fast otherwise.
+- This is a GPL-3.0 fork of someone else's maintained project. Prefer small, additive
+  diffs over refactors of upstream files, so future `git fetch origin` / merges stay
+  tractable.
