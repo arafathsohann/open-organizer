@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.extensions.rescheduleAllScheduledMessages
+import org.fossify.messages.organizer.EncryptedBackup
 import org.fossify.messages.organizer.Reminders
 
 /**
@@ -16,6 +17,7 @@ class RescheduleAlarmsReceiver : BroadcastReceiver() {
         ensureBackgroundThread {
             context.rescheduleAllScheduledMessages()
             Reminders.rescheduleAll(context)
+            EncryptedBackup.schedule(context)
             pendingResult.finish()
         }
     }

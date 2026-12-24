@@ -60,6 +60,10 @@ the same turn as any change that adds, removes, or finishes a feature — see
   hand-off to an installed translator app. ML Kit was not used because it is
   proprietary and conflicts with GPL-3.0. Compile-checked only, QA pending.
 
+- **Encrypted backup** (main menu): AES-256-GCM export and restore of SMS/MMS with
+  a password, plus an optional daily automatic backup into a chosen folder (one
+  file per weekday). No cloud upload. Compile-checked only, QA pending.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
@@ -67,7 +71,7 @@ absent:
 
 - Travel/finance cards (only transaction, appointment and shipment extraction exists).
 - Automatic reminders (the user has to add them; nothing is created unprompted).
-- Encrypted/automatic backup beyond Fossify's existing export/import.
+- Cloud (Google Drive) backup.
 - Country-specific features (India train/CBSE/NEET links, etc.).
 - Built-in translation and speech-to-text.
 - Self-hosted capability/live-data backend integration. A prototype FastAPI service
