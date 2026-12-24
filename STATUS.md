@@ -47,13 +47,17 @@ the same turn as any change that adds, removes, or finishes a feature — see
   pills with the reference icons, an indigo compose button, and divided
   conversation rows. Inbox colors follow the system's light or dark mode.
 
+- **Insights screen** (main menu): extracts transactions (amount, in/out,
+  reference), appointments incl. doctor visits (date/time) and shipments from the
+  latest 2000 inbox SMS (`organizer/InsightExtractor.kt`). Compile-checked only,
+  QA pending.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
 absent:
 
-- Transaction/shipment/travel/finance card extraction beyond folder classification
-  (no structured data pulled out of messages yet, just a category label).
+- Travel/finance cards (only transaction, appointment and shipment extraction exists).
 - Reminders (message-derived or manual).
 - Encrypted/automatic backup beyond Fossify's existing export/import.
 - Country-specific features (India train/CBSE/NEET links, etc.).

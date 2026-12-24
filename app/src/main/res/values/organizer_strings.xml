@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="insights">Insights</string>
+    <string name="no_insights">No transactions, appointments or shipments found yet.</string>
+    <string name="money_in">Money in</string>
+    <string name="money_out">Money out</string>
+    <string name="appointment">Appointment</string>
+    <string name="shipment">Shipment</string>
+</resources>

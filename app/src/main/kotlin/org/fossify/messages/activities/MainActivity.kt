@@ -201,6 +201,7 @@ class MainActivity : SimpleActivity() {
 
         binding.mainMenu.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.show_insights -> startActivity(android.content.Intent(this, InsightsActivity::class.java))
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
                 R.id.settings -> launchSettings()
