@@ -113,9 +113,10 @@ $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
   Transactions, Promotions, and Starred showed the expected threads and
   selection state. Pinning and unpinning updated Starred, and both empty
   states displayed the expected text. Test messages were imported as a backup.
-- **First-launch issue** on a fresh Foss debug install. The startup dialog called
-  Open Organizer a fake version. Tapping OK opened the Fossify store page and
-  pressing Back returned to the inbox, where the folder tabs were visible.
+- **"Fake version" warning (fixed):** Fossify Commons showed it to any package
+  outside `org.fossify.`. `app/build.gradle.kts` (`AcceptForkPackage`) patches its
+  three checks at build time. Verified in the Foss debug APK's bytecode; not yet
+  checked on a fresh install. Re-check after upgrading `fossify-commons`.
 
 ### Inbox redesign verification
 

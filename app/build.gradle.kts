@@ -1,3 +1,12 @@
+import com.android.build.api.instrumentation.AsmClassVisitorFactory
+import com.android.build.api.instrumentation.ClassContext
+import com.android.build.api.instrumentation.ClassData
+import com.android.build.api.instrumentation.FramesComputationMode
+import com.android.build.api.instrumentation.InstrumentationParameters
+import com.android.build.api.instrumentation.InstrumentationScope
+import org.objectweb.asm.ClassVisitor
+import org.objectweb.asm.MethodVisitor
+import org.objectweb.asm.Opcodes
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.konan.properties.Properties
@@ -138,6 +147,47 @@ detekt {
     config.setFrom("$rootDir/detekt.yml")
     buildUponDefaultConfig = true
     allRules = false
+}
+
+// Fossify Commons shows a "fake version" warning to any package outside org.fossify.
+// Make those checks accept this fork's package instead; no other use of the prefix changes.
+abstract class AcceptForkPackage : AsmClassVisitorFactory<InstrumentationParameters.None> {
+    private val checks: Map<String, String>
+        get() = mapOf(
+            "org.fossify.commons.activities.BaseSimpleActivity" to "onCreate",
+            "org.fossify.commons.activities.CustomizationActivity" to "pickPrimaryColor",
+            "org.fossify.commons.compose.extensions.ActivityExtensionsKt" to "fakeVersionCheck",
+        )
+
+    override fun isInstrumentable(classData: ClassData) = classData.className in checks
+
+    override fun createClassVisitor(classContext: ClassContext, nextClassVisitor: ClassVisitor): ClassVisitor {
+        val checkedMethod = checks.getValue(classContext.currentClassData.className)
+        return object : ClassVisitor(Opcodes.ASM9, nextClassVisitor) {
+            override fun visitMethod(
+                access: Int,
+                name: String,
+                descriptor: String,
+                signature: String?,
+                exceptions: Array<out String>?,
+            ): MethodVisitor {
+                val visitor = super.visitMethod(access, name, descriptor, signature, exceptions)
+                if (name != checkedMethod) return visitor
+                return object : MethodVisitor(Opcodes.ASM9, visitor) {
+                    override fun visitLdcInsn(value: Any) {
+                        super.visitLdcInsn(if (value == "org.fossify.") "org.openorganizer." else value)
+                    }
+                }
+            }
+        }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.instrumentation.transformClassesWith(AcceptForkPackage::class.java, InstrumentationScope.ALL) {}
+        variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COPY_FRAMES)
+    }
 }
 
 dependencies {
