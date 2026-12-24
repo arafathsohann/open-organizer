@@ -19,7 +19,7 @@ the same turn as any change that adds, removes, or finishes a feature — see
   Organizer; Fossify's CI (`.github/`), release tooling (`.fossify/`, `CHANGELOG.md`),
   contribution docs (`CODEOWNERS`, `CONTRIBUTING.md`), and Play/F-Droid publishing
   assets (`fastlane/`, `graphics/`, `Gemfile*`) were removed as not applicable to
-  this fork (12 December 2026). **Not yet done:** app icon/branding assets, store
+  this fork (12 December 2026). **Not yet done:** store graphics and
   listing text for Open Organizer itself.
 
 ## Implemented
@@ -67,6 +67,9 @@ the same turn as any change that adds, removes, or finishes a feature — see
 - **Backend interface only**: `organizer/ClassificationFeedback.kt` is an unused
   no-op placeholder. There is no server and no network call.
 
+- **Launcher icon**: a message bubble in a folder (foreground and monochrome
+  layers, shared by all color variants).
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
@@ -81,7 +84,7 @@ absent:
   (`/health`, country capability endpoints) existed in the now-deleted
   `kotlin-rewrite/backend/`; it would need to be rebuilt from scratch if this
   direction is pursued.
-- App icon / graphics / store assets for the "Open Organizer" rebrand.
+- Store graphics and listing text for the "Open Organizer" rebrand.
 
 ## Build/test status
 
@@ -125,8 +128,8 @@ Verified the light and dark palettes and restored LDPlayer's display settings.
 
 ## Git status
 
-The inbox tabs and rebrand are committed in `cfd1bbbe` on `organizer-migration`.
-The branch was clean at `8f0bdaf7` when verification began.
+Work is on `main`. The organizer features above were added after the last
+verified run described here and still need QA.
 
 ## Workspace layout note
 
