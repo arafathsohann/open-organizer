@@ -70,6 +70,11 @@ the same turn as any change that adds, removes, or finishes a feature — see
 - **Launcher icon**: a message bubble in a folder (foreground and monochrome
   layers, shared by all color variants).
 
+- **Fossify branding removed from the UI:** About is now a short Open Organizer
+  dialog with the required GPL-3.0 credit and source link; the "Thank You" purchase
+  row is gone from Settings. Internal namespace stays `org.fossify.messages`.
+  Compile-checked only.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or

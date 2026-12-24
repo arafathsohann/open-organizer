@@ -29,4 +29,15 @@
     <string name="backup_password_warning">If you forget this password, the backup cannot be opened.</string>
     <string name="backup_password_short">Use at least 8 characters</string>
     <string name="backup_wrong_password">Wrong password or damaged file</string>
+    <string name="about_text">Version %s
+
+Source code:
+https://github.com/arafathsohann/open-organizer
+
+Based on Fossify Messages (https://github.com/FossifyOrg/Messages), modified. Copyright remains with its authors and contributors.
+
+Licensed under GPL-3.0, with no warranty:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+Also uses Fossify Commons (GPL-3.0), android-smsmms (Apache 2.0), EventBus (Apache 2.0) and IndicatorFastScroll (MIT).</string>
 </resources>
