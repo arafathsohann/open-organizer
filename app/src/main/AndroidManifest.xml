@@ -23,6 +23,9 @@
         tools:node="remove" />
 
     <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <package android:name="org.fossify.contacts.debug" />
         <package android:name="org.fossify.contacts" />
     </queries>

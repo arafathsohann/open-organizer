@@ -56,6 +56,10 @@ the same turn as any change that adds, removes, or finishes a feature — see
   detected date, notification at the chosen time, rescheduled after reboot.
   Compile-checked only, QA pending.
 
+- **Read aloud / Translate** (long-press a message): Android text-to-speech, and a
+  hand-off to an installed translator app. ML Kit was not used because it is
+  proprietary and conflicts with GPL-3.0. Compile-checked only, QA pending.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
@@ -65,7 +69,7 @@ absent:
 - Automatic reminders (the user has to add them; nothing is created unprompted).
 - Encrypted/automatic backup beyond Fossify's existing export/import.
 - Country-specific features (India train/CBSE/NEET links, etc.).
-- Translation, speech features.
+- Built-in translation and speech-to-text.
 - Self-hosted capability/live-data backend integration. A prototype FastAPI service
   (`/health`, country capability endpoints) existed in the now-deleted
   `kotlin-rewrite/backend/`; it would need to be rebuilt from scratch if this

@@ -46,6 +46,7 @@ import org.fossify.commons.helpers.FontHelper
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.organizer.MessageLanguageTools
 import org.fossify.messages.R
 import org.fossify.messages.activities.NewConversationActivity
 import org.fossify.messages.activities.SimpleActivity
@@ -133,6 +134,8 @@ class ThreadAdapter(
             findItem(R.id.cab_share).isVisible = isOneItemSelected && hasText
             findItem(R.id.cab_forward_message).isVisible = isOneItemSelected
             findItem(R.id.cab_select_text).isVisible = isOneItemSelected && hasText
+            findItem(R.id.cab_read_aloud).isVisible = isOneItemSelected && hasText
+            findItem(R.id.cab_translate).isVisible = isOneItemSelected && hasText
             findItem(R.id.cab_properties).isVisible = isOneItemSelected
             findItem(R.id.cab_restore).isVisible = isRecycleBin
         }
@@ -149,6 +152,8 @@ class ThreadAdapter(
             R.id.cab_share -> shareText()
             R.id.cab_forward_message -> forwardMessage()
             R.id.cab_select_text -> selectText()
+            R.id.cab_read_aloud -> selectedText()?.let { MessageLanguageTools.readAloud(activity, it) }
+            R.id.cab_translate -> selectedText()?.let { MessageLanguageTools.translate(activity, it) }
             R.id.cab_delete -> askConfirmDelete()
             R.id.cab_restore -> askConfirmRestore()
             R.id.cab_select_all -> selectAll()
@@ -260,6 +265,8 @@ class ThreadAdapter(
         val firstItem = getSelectedItems().firstOrNull() as? Message ?: return
         activity.shareTextIntent(firstItem.body)
     }
+
+    private fun selectedText() = (getSelectedItems().firstOrNull() as? Message)?.body?.takeIf { it.isNotBlank() }
 
     private fun selectText() {
         val firstItem = getSelectedItems().firstOrNull() as? Message ?: return

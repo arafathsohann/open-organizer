@@ -12,4 +12,8 @@
     <string name="reminder_title">Reminder title</string>
     <string name="reminder_in_past">Choose a time in the future</string>
     <string name="no_reminders">No reminders yet.</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="read_aloud_unavailable">Text-to-speech isn\'t available on this device</string>
+    <string name="translate">Translate</string>
+    <string name="no_translator">No translator app found</string>
 </resources>

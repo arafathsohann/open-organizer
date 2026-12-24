@@ -101,6 +101,7 @@ import org.fossify.commons.helpers.isSPlus
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.RadioItem
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.organizer.MessageLanguageTools
 import org.fossify.messages.BuildConfig
 import org.fossify.messages.R
 import org.fossify.messages.adapters.AttachmentsAdapter
@@ -313,6 +314,7 @@ class ThreadActivity : SimpleActivity() {
     }
 
     override fun onPause() {
+        MessageLanguageTools.stop()
         super.onPause()
         saveDraftMessage()
         bus?.post(Events.RefreshConversations())
