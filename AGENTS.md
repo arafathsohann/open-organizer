@@ -9,9 +9,11 @@ See [DECISION.md](DECISION.md) for why this base was chosen and
 
 ## Repo facts
 
-- Upstream remote `origin` still points at `https://github.com/FossifyOrg/Messages.git`.
-  Do not push here; this is a local working fork. Keep the ability to `git fetch origin`
-  and diff against upstream for updates.
+- No remote to Fossify's upstream repo is configured anymore (the user does not intend
+  to push there). The only remote is `ghpublic` →
+  `https://github.com/arafathsohann/open-organizer.git`, and `main` tracks
+  `ghpublic/main`. Work happens on `main`; do not use `gh-public`
+  (an unrelated orphan-history branch, left as-is).
 - License: **GPL-3.0**, inherited from Fossify. Any code added to `app/` is distributed
   under the same license. Do not copy proprietary (e.g. Microsoft SMS Organizer)
   code or non-free assets into this tree — see the licensing note in DECISION.md.
@@ -26,23 +28,33 @@ See [DECISION.md](DECISION.md) for why this base was chosen and
 - `app/src/main/kotlin/org/fossify/messages/organizer/` — new package, isolated from
   upstream Fossify code. `OrganizerFolder` (enum) + `OrganizerFolderClassifier`
   (regex-based preview classifier) live here.
-- `app/src/test/kotlin/org/fossify/messages/organizer/` — JUnit tests for the above.
+- `app/src/test/kotlin/org/fossify/messages/organizer/` — JUnit tests for the above
+  (`OrganizerFolderClassifierTest`, 6 cases).
 - Upstream files touched directly (keep these diffs small and mergeable):
-  `activities/MainActivity.kt`, `res/layout/activity_main.xml`,
-  `res/values/strings.xml`, `res/values/donottranslate.xml`,
-  `res/color/organizer_folder_text.xml`, `res/drawable/organizer_folder_chip.xml`.
+  `activities/MainActivity.kt`, `adapters/BaseConversationsAdapter.kt`,
+  `adapters/ConversationsAdapter.kt`, `res/layout/activity_main.xml`,
+  `res/layout/item_conversation.xml`, `res/menu/menu_main.xml`,
+  `res/values/strings.xml`, `res/values/donottranslate.xml`, plus the new
+  `organizer_*` color/drawable/style resources (folder chips, tab icons, inbox
+  row/header styling for the SMS-Organizer-style redesign).
 - Prefer adding new behavior in `organizer/` and wiring it into upstream activities
   with minimal, reviewable edits, rather than rewriting upstream classes.
 
 ## Build & test
 
+The app has two flavors, `foss` and `gplay`; there is no flavor-less
+`assembleDebug`/`testDebugUnitTest` task.
+
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
 .\gradlew.bat :app:assembleDebug
-.\gradlew.bat :app:testDebugUnitTest
+.\gradlew.bat :app:testFossDebugUnitTest :app:testGplayDebugUnitTest
 ```
 
-Debug APK output: `app/build/outputs/apk/debug/`.
+Debug APK output: `app/build/outputs/apk/foss/debug/` and
+`app/build/outputs/apk/gplay/debug/`. See [STATUS.md](STATUS.md) for the last
+verified build/test/smoke-test run.
 
 ## Conventions
 

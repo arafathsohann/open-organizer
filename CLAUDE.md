@@ -17,5 +17,6 @@ Claude-specific notes:
   lists in the same turn — it is the source of truth for what actually exists, and it
   goes stale fast otherwise.
 - This is a GPL-3.0 fork of someone else's maintained project. Prefer small, additive
-  diffs over refactors of upstream files, so future `git fetch origin` / merges stay
-  tractable.
+  diffs over refactors of upstream files, so a future re-add of Fossify's repo as a
+  remote and merge from it stays tractable, even though no such remote is configured
+  now (see AGENTS.md's "Repo facts").
