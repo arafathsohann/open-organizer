@@ -64,6 +64,9 @@ the same turn as any change that adds, removes, or finishes a feature — see
   a password, plus an optional daily automatic backup into a chosen folder (one
   file per weekday). No cloud upload. Compile-checked only, QA pending.
 
+- **Backend interface only**: `organizer/ClassificationFeedback.kt` is an unused
+  no-op placeholder. There is no server and no network call.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
