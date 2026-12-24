@@ -14,6 +14,7 @@ import org.fossify.messages.organizer.Insight
 import org.fossify.messages.organizer.InsightExtractor
 import org.fossify.messages.organizer.InsightType
 import org.fossify.messages.organizer.OrganizerListAdapter
+import org.fossify.messages.organizer.ReminderDialog
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -73,7 +74,7 @@ class InsightsActivity : SimpleActivity() {
         binding.organizerPlaceholder.setText(R.string.no_insights)
         binding.organizerPlaceholder.beVisibleIf(found.isEmpty())
         binding.organizerList.adapter = OrganizerListAdapter(this, found.map { title(it) to detail(it) })
-        binding.organizerList.setOnItemClickListener { _, _, position, _ -> onInsightClick(found[position].body) }
+        binding.organizerList.setOnItemClickListener { _, _, position, _ -> onInsightClick(found[position]) }
     }
 
     private fun title(found: Found): String {
@@ -91,10 +92,13 @@ class InsightsActivity : SimpleActivity() {
         return "${date.format(formatter)} · ${found.sender}\n${found.body}"
     }
 
-    private fun onInsightClick(body: String) {
+    private fun onInsightClick(found: Found) {
         android.app.AlertDialog.Builder(this)
-            .setMessage(body)
+            .setMessage(found.body)
             .setPositiveButton(org.fossify.commons.R.string.ok, null)
+            .setNeutralButton(R.string.add_reminder) { _, _ ->
+                ReminderDialog.show(this, "${title(found)} · ${found.sender}", found.insight.dateTime)
+            }
             .show()
     }
 

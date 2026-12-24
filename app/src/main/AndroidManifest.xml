@@ -111,6 +111,12 @@
             android:parentActivityName=".activities.MainActivity" />
 
         <activity
+            android:name=".activities.RemindersActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
             android:name=".activities.SettingsActivity"
             android:configChanges="orientation"
             android:exported="true"
@@ -231,6 +237,10 @@
         <receiver
             android:name=".receivers.DeleteSmsReceiver"
             android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receivers.ReminderReceiver"
             android:exported="false" />
 
         <receiver

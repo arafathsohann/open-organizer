@@ -52,13 +52,17 @@ the same turn as any change that adds, removes, or finishes a feature — see
   latest 2000 inbox SMS (`organizer/InsightExtractor.kt`). Compile-checked only,
   QA pending.
 
+- **Reminders** (main menu, or from any Insights row): manual or prefilled from a
+  detected date, notification at the chosen time, rescheduled after reboot.
+  Compile-checked only, QA pending.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
 absent:
 
 - Travel/finance cards (only transaction, appointment and shipment extraction exists).
-- Reminders (message-derived or manual).
+- Automatic reminders (the user has to add them; nothing is created unprompted).
 - Encrypted/automatic backup beyond Fossify's existing export/import.
 - Country-specific features (India train/CBSE/NEET links, etc.).
 - Translation, speech features.

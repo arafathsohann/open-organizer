@@ -6,4 +6,10 @@
     <string name="money_out">Money out</string>
     <string name="appointment">Appointment</string>
     <string name="shipment">Shipment</string>
+    <string name="reminders">Reminders</string>
+    <string name="reminder">Reminder</string>
+    <string name="add_reminder">Add reminder</string>
+    <string name="reminder_title">Reminder title</string>
+    <string name="reminder_in_past">Choose a time in the future</string>
+    <string name="no_reminders">No reminders yet.</string>
 </resources>
