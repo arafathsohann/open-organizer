@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OrganizerInboxToolbar" parent="ThemeOverlay.AppCompat">
+        <item name="colorControlNormal">@color/organizer_ink</item>
+        <item name="android:textColorPrimary">@color/organizer_ink</item>
+        <item name="android:textColorSecondary">@color/organizer_secondary</item>
+    </style>
+
+    <style name="OrganizerInboxTitle" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="OrganizerInboxCompose">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="OrganizerFolderTab">
+        <item name="android:background">@drawable/organizer_folder_chip</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textColor">@color/organizer_folder_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

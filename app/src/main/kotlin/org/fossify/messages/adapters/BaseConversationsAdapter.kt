@@ -22,6 +22,7 @@ import org.fossify.commons.helpers.FontHelper
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemConversationBinding
 import org.fossify.messages.extensions.config
@@ -42,6 +43,8 @@ abstract class BaseConversationsAdapter(
     onRefresh = onRefresh
 ),
     RecyclerViewFastScroller.OnPopupTextUpdate {
+    protected open val usesOrganizerInboxStyle = false
+
     private var fontSize = activity.getTextSize()
     private var drafts = HashMap<Long, String>()
 
@@ -142,26 +145,35 @@ abstract class BaseConversationsAdapter(
 
     private fun setupView(view: View, conversation: Conversation) {
         ItemConversationBinding.bind(view).apply {
-            root.setupViewBackground(activity)
+            if (usesOrganizerInboxStyle) {
+                root.setBackgroundResource(R.drawable.organizer_inbox_row)
+            } else {
+                root.setupViewBackground(activity)
+            }
+
+            organizerRowDivider.beVisibleIf(usesOrganizerInboxStyle)
+            val accent = if (usesOrganizerInboxStyle) activity.getColor(R.color.organizer_accent) else properPrimaryColor
+            val ink = if (usesOrganizerInboxStyle) activity.getColor(R.color.organizer_ink) else textColor
+            val secondary = if (usesOrganizerInboxStyle) activity.getColor(R.color.organizer_secondary) else textColor
             val smsDraft = drafts[conversation.threadId]
             draftIndicator.beVisibleIf(!smsDraft.isNullOrEmpty())
-            draftIndicator.setTextColor(properPrimaryColor)
+            draftIndicator.setTextColor(accent)
 
             pinIndicator.beVisibleIf(
                 activity.config.pinnedConversations.contains(conversation.threadId.toString())
             )
-            pinIndicator.applyColorFilter(textColor)
+            pinIndicator.applyColorFilter(secondary)
 
             conversationFrame.isSelected = selectedKeys.contains(conversation.hashCode())
 
             conversationAddress.apply {
                 text = conversation.title
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.2f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * if (usesOrganizerInboxStyle) 1f else 1.2f)
             }
 
             conversationBodyShort.apply {
                 text = smsDraft ?: conversation.snippet
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.9f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * if (usesOrganizerInboxStyle) 0.875f else 0.9f)
             }
 
             conversationDate.apply {
@@ -171,7 +183,7 @@ abstract class BaseConversationsAdapter(
                     showCurrentYear = false
                 )
 
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.8f)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * if (usesOrganizerInboxStyle) 0.75f else 0.8f)
             }
 
             val isUnread = !conversation.read
@@ -179,7 +191,7 @@ abstract class BaseConversationsAdapter(
                 conversationBodyShort.alpha = 1f
                 if (conversation.isScheduled) Typeface.BOLD_ITALIC else Typeface.BOLD
             } else {
-                conversationBodyShort.alpha = 0.7f
+                conversationBodyShort.alpha = if (usesOrganizerInboxStyle) 1f else 0.7f
                 if (conversation.isScheduled) Typeface.ITALIC else Typeface.NORMAL
             }
             val customTypeface = FontHelper.getTypeface(activity)
@@ -187,9 +199,10 @@ abstract class BaseConversationsAdapter(
             conversationBodyShort.setTypeface(customTypeface, style)
             conversationDate.setTypeface(customTypeface, style)
 
-            arrayListOf(conversationAddress, conversationBodyShort, conversationDate).forEach {
-                it.setTextColor(textColor)
-            }
+            conversationAddress.setTextColor(ink)
+            conversationBodyShort.setTextColor(if (isUnread) ink else secondary)
+            conversationDate.setTextColor(secondary)
+            if (usesOrganizerInboxStyle) conversationDate.alpha = 1f
 
             setupBadgeCount(unreadCountBadge, isUnread, conversation.unreadCount)
             // at group conversations we use an icon as the placeholder, not any letter
@@ -217,8 +230,9 @@ abstract class BaseConversationsAdapter(
                     count == 0 -> ""
                     else -> count.toString()
                 }
-                setTextColor(properPrimaryColor.getContrastColor())
-                background?.applyColorFilter(properPrimaryColor)
+                val badgeColor = if (usesOrganizerInboxStyle) activity.getColor(R.color.organizer_badge) else properPrimaryColor
+                setTextColor(badgeColor.getContrastColor())
+                background?.applyColorFilter(badgeColor)
             }
         }
     }

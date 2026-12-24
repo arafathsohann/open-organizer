@@ -10,7 +10,11 @@ import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.provider.Telephony
 import android.text.TextUtils
+import android.view.MenuItem
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.widget.SearchView
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.WindowCompat
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.appLaunched
@@ -24,17 +28,14 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.checkAppSideloading
 import org.fossify.commons.extensions.checkWhatsNew
 import org.fossify.commons.extensions.convertToBitmap
-import org.fossify.commons.extensions.fadeIn
 import org.fossify.commons.extensions.formatDateOrTime
 import org.fossify.commons.extensions.getMyContactsCursor
-import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.openNotificationSettings
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.underlineText
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.LICENSE_EVENT_BUS
 import org.fossify.commons.helpers.LICENSE_INDICATOR_FAST_SCROLL
@@ -44,7 +45,6 @@ import org.fossify.commons.helpers.MyContactsContentProvider
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.PERMISSION_READ_SMS
 import org.fossify.commons.helpers.PERMISSION_SEND_SMS
-import org.fossify.commons.helpers.SHORT_ANIMATION_DURATION
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.models.FAQItem
@@ -77,8 +77,6 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 
 class MainActivity : SimpleActivity() {
-    override var isSearchBarEnabled = true
-    
     private val MAKE_DEFAULT_APP_REQUEST = 1
 
     private var storedTextColor = 0
@@ -89,6 +87,7 @@ class MainActivity : SimpleActivity() {
     private var loadedConversations = arrayListOf<Conversation>()
 
     private val binding by viewBinding(ActivityMainBinding::inflate)
+    private lateinit var searchMenuItem: MenuItem
 
     @SuppressLint("InlinedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,7 +98,11 @@ class MainActivity : SimpleActivity() {
         setupOrganizerFolders()
         refreshMenuItems()
 
-        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.conversationsList))
+        setupEdgeToEdge(
+            padTopSystem = listOf(binding.organizerAppBar),
+            padBottomImeAndSystem = listOf(binding.conversationsList, binding.searchResultsList),
+            moveBottomSystem = listOf(binding.conversationsFab)
+        )
 
         checkAndDeleteOldRecycleBinMessages()
         clearAllMessagesIfNeeded {
@@ -113,7 +116,6 @@ class MainActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        updateMenuColors()
         refreshMenuItems()
 
         getOrCreateConversationsAdapter().apply {
@@ -128,15 +130,22 @@ class MainActivity : SimpleActivity() {
             updateDrafts()
         }
 
-        updateTextColors(binding.mainCoordinator)
-        binding.searchHolder.setBackgroundColor(getProperBackgroundColor())
-
-        val properPrimaryColor = getProperPrimaryColor()
-        binding.noConversationsPlaceholder2.setTextColor(properPrimaryColor)
+        val inboxAccent = getColor(R.color.organizer_accent)
+        val ink = getColor(R.color.organizer_ink)
+        binding.mainMenu.overflowIcon?.mutate()?.applyColorFilter(ink)
+        val insetsController = WindowCompat.getInsetsController(window, binding.root)
+        insetsController.isAppearanceLightStatusBars =
+            ColorUtils.calculateLuminance(getColor(R.color.organizer_header_start)) > 0.5
+        insetsController.isAppearanceLightNavigationBars =
+            ColorUtils.calculateLuminance(getColor(R.color.organizer_surface)) > 0.5
+        binding.noConversationsPlaceholder.setTextColor(ink)
+        binding.searchPlaceholder.setTextColor(ink)
+        binding.searchPlaceholder2.setTextColor(ink)
+        binding.noConversationsPlaceholder2.setTextColor(inboxAccent)
         binding.noConversationsPlaceholder2.underlineText()
-        binding.conversationsFastscroller.updateColors(properPrimaryColor)
-        binding.conversationsProgressBar.setIndicatorColor(properPrimaryColor)
-        binding.conversationsProgressBar.trackColor = properPrimaryColor.adjustAlpha(LOWER_ALPHA)
+        binding.conversationsFastscroller.updateColors(inboxAccent)
+        binding.conversationsProgressBar.setIndicatorColor(inboxAccent)
+        binding.conversationsProgressBar.trackColor = inboxAccent.adjustAlpha(LOWER_ALPHA)
         checkShortcut()
     }
 
@@ -151,8 +160,8 @@ class MainActivity : SimpleActivity() {
     }
 
     override fun onBackPressedCompat(): Boolean {
-        return if (binding.mainMenu.isSearchOpen) {
-            binding.mainMenu.closeSearch()
+        return if (searchMenuItem.isActionViewExpanded) {
+            searchMenuItem.collapseActionView()
             true
         } else {
             appLockManager.lock()
@@ -161,26 +170,36 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun setupOptionsMenu() {
-        binding.mainMenu.requireToolbar().inflateMenu(R.menu.menu_main)
-        binding.mainMenu.toggleHideOnScroll(true)
-        binding.mainMenu.setupMenu()
-
-        binding.mainMenu.onSearchClosedListener = {
-            fadeOutSearch()
-        }
-
-        binding.mainMenu.onSearchTextChangedListener = { text ->
-            if (text.isNotEmpty()) {
-                if (binding.searchHolder.alpha < 1f) {
-                    binding.searchHolder.fadeIn()
+        binding.mainMenu.inflateMenu(R.menu.menu_main)
+        searchMenuItem = binding.mainMenu.menu.findItem(R.id.organizer_search)
+        (searchMenuItem.actionView as SearchView).apply {
+            queryHint = getString(org.fossify.commons.R.string.search)
+            maxWidth = Int.MAX_VALUE
+            setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+                override fun onQueryTextSubmit(query: String): Boolean {
+                    clearFocus()
+                    return true
                 }
-            } else {
-                fadeOutSearch()
-            }
-            searchTextChanged(text)
-        }
 
-        binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
+                override fun onQueryTextChange(newText: String): Boolean {
+                    searchTextChanged(newText)
+                    return true
+                }
+            })
+        }
+        searchMenuItem.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
+            override fun onMenuItemActionExpand(item: MenuItem): Boolean {
+                setInboxSearchVisible(true)
+                return true
+            }
+
+            override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
+                setInboxSearchVisible(false)
+                return true
+            }
+        })
+
+        binding.mainMenu.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
@@ -193,7 +212,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun refreshMenuItems() {
-        binding.mainMenu.requireToolbar().menu.apply {
+        binding.mainMenu.menu.apply {
             findItem(R.id.show_recycle_bin).isVisible = config.useRecycleBin
             findItem(R.id.show_archived).isVisible = config.isArchiveAvailable
         }
@@ -213,10 +232,6 @@ class MainActivity : SimpleActivity() {
     private fun storeStateVariables() {
         storedTextColor = getProperTextColor()
         storedFontSize = config.fontSize
-    }
-
-    private fun updateMenuColors() {
-        binding.mainMenu.updateColors()
     }
 
     private fun loadMessages() {
@@ -487,14 +502,14 @@ class MainActivity : SimpleActivity() {
         binding.noConversationsPlaceholder2.beVisibleIf(show && loadedConversations.isEmpty())
     }
 
-    private fun fadeOutSearch() {
-        binding.searchHolder.animate()
-            .alpha(0f)
-            .setDuration(SHORT_ANIMATION_DURATION)
-            .withEndAction {
-                binding.searchHolder.beGone()
-                searchTextChanged("", true)
-            }.start()
+    private fun setInboxSearchVisible(visible: Boolean) {
+        binding.searchHolder.beVisibleIf(visible)
+        binding.mainHolder.beVisibleIf(!visible)
+        binding.conversationsFab.beVisibleIf(!visible)
+        lastSearchedText = ""
+        binding.searchPlaceholder.beGone()
+        binding.searchResultsList.beGone()
+        binding.searchPlaceholder2.beVisibleIf(visible)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -556,8 +571,8 @@ class MainActivity : SimpleActivity() {
             .build()
     }
 
-    private fun searchTextChanged(text: String, forceUpdate: Boolean = false) {
-        if (!binding.mainMenu.isSearchOpen && !forceUpdate) {
+    private fun searchTextChanged(text: String) {
+        if (!searchMenuItem.isActionViewExpanded) {
             return
         }
 
@@ -573,7 +588,7 @@ class MainActivity : SimpleActivity() {
                 }
             }
         } else {
-            binding.searchPlaceholder.beVisible()
+            binding.searchPlaceholder.beGone()
             binding.searchResultsList.beGone()
         }
     }
@@ -627,6 +642,7 @@ class MainActivity : SimpleActivity() {
         }
 
         runOnUiThread {
+            if (!searchMenuItem.isActionViewExpanded || searchedText != lastSearchedText) return@runOnUiThread
             binding.searchResultsList.beVisibleIf(searchResults.isNotEmpty())
             binding.searchPlaceholder.beVisibleIf(searchResults.isEmpty())
 

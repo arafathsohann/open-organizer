@@ -1,6 +1,6 @@
 # STATUS.md
 
-**Updated:** 12 December 2026
+**Updated:** 24 December 2026
 
 Source of truth for what actually exists in this fork right now. Update this file in
 the same turn as any change that adds, removes, or finishes a feature — see
@@ -42,6 +42,11 @@ the same turn as any change that adds, removes, or finishes a feature — see
   - New resources: `res/color/organizer_folder_text.xml`,
     `res/drawable/organizer_folder_chip.xml`.
 
+- **SMS Organizer-style inbox** based on the local 1304.0.1 v2 resources.
+  The inbox uses an app-title toolbar with expandable search, outlined folder
+  pills with the reference icons, an indigo compose button, and divided
+  conversation rows. Inbox colors follow the system's light or dark mode.
+
 ## Not yet implemented
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
@@ -61,15 +66,48 @@ absent:
 
 ## Build/test status
 
-- Not yet run from this session. Build command:
-  `./gradlew.bat :app:assembleDebug`; unit tests: `./gradlew.bat :app:testDebugUnitTest`.
-  Run both before relying on this status reflecting a green build.
+Verified on 24 December 2026 at `8f0bdaf7` using Android Studio's bundled JDK
+and the local Android SDK.
 
-## Working tree note
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
+.\gradlew.bat :app:assembleDebug :app:testFossDebugUnitTest :app:testGplayDebugUnitTest
+```
 
-As of this writing the above is **uncommitted** on top of the forked upstream commit
-(`git status` shows modified upstream files + new `organizer/` package, test, and
-resources, nothing staged/committed). Commit history here is entirely upstream's.
+- **Build passed** for both debug flavors. APK signatures verified with `apksigner`.
+  - Foss: `app/build/outputs/apk/foss/debug/messages-27-foss-debug.apk`
+  - Gplay: `app/build/outputs/apk/gplay/debug/messages-27-gplay-debug.apk`
+- **Unit tests passed** with 6 tests per flavor and zero failures, errors, or skips.
+  The previously documented `:app:testDebugUnitTest` task abbreviation is ambiguous.
+- **Inbox smoke test passed** on the Gplay debug APK with an Android 11 (API 30)
+  x86_64 emulator set up for SMS. With three synthetic incoming messages, All
+  showed all three threads, Personal showed the chat, Transactions showed the
+  OTP, and Promotions showed the coupon. Starred showed the pinned chat and
+  returned to empty after unpinning. The empty inbox and empty folder displayed
+  their respective messages.
+- **LDPlayer 9 smoke test passed** on the Foss debug APK (Android 9, API 28).
+  Imported three synthetic SMS messages using Settings. All, Personal,
+  Transactions, Promotions, and Starred showed the expected threads and
+  selection state. Pinning and unpinning updated Starred, and both empty
+  states displayed the expected text. Test messages were imported as a backup.
+- **First-launch issue** on a fresh Foss debug install. The startup dialog called
+  Open Organizer a fake version. Tapping OK opened the Fossify store page and
+  pressing Back returned to the inbox, where the folder tabs were visible.
+
+### Inbox redesign verification
+
+The Foss debug APK built successfully and passed all six classifier tests.
+On LDPlayer 9 (Android 9, API 28), the redesigned inbox passed all five
+folder checks with three synthetic messages, including horizontal scrolling
+at phone width, the empty Starred state, and pinning and unpinning. Search,
+the overflow menu, and the compose button opened and worked as expected.
+Verified the light and dark palettes and restored LDPlayer's display settings.
+
+## Git status
+
+The inbox tabs and rebrand are committed in `cfd1bbbe` on `organizer-migration`.
+The branch was clean at `8f0bdaf7` when verification began.
 
 ## Workspace layout note
 

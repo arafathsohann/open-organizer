@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="organizer_accent">#5F75AD</color>
+    <color name="organizer_on_accent">#FFFFFF</color>
+    <color name="organizer_surface">#171717</color>
+    <color name="organizer_header_start">#1C1F27</color>
+    <color name="organizer_header_end">#282D3D</color>
+    <color name="organizer_ink">#FFFFFF</color>
+    <color name="organizer_secondary">#C8C6C4</color>
+    <color name="organizer_outline">#424751</color>
+    <color name="organizer_chip_surface">#24262B</color>
+    <color name="organizer_row_selected">#313B55</color>
+    <color name="organizer_badge">#5F75AD</color>
+    <color name="organizer_ripple">#3380A0F0</color>
+</resources>
