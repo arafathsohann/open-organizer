@@ -45,9 +45,6 @@ and pass `--csv data/labels.csv`.
 Folders are `PERSONAL`, `TRANSACTIONS`, `PROMOTIONS` and `SPAM`. Only use data you are
 allowed to use, and never data taken from Microsoft SMS Organizer.
 
-The app already counts `app/src/main/assets/organizer_seed.csv`. A downloaded list adds
-to it.
-
 ## What is stored
 
 `/feedback` keeps the sender name, the message text with numbers and links removed, and

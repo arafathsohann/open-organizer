@@ -50,6 +50,7 @@ Also uses Fossify Commons (GPL-3.0), android-smsmms (Apache 2.0), EventBus (Apac
         <item>sender list</item>
         <item>learned</item>
         <item>keywords</item>
+        <item>phone number</item>
     </string-array>
     <string name="bill_due">Bill due</string>
     <string name="travel">Travel</string>

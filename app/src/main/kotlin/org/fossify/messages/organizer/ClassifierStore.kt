@@ -4,14 +4,13 @@ import android.content.Context
 import org.json.JSONObject
 
 /**
- * The bundled starter messages, your corrections and the lists from your own server. Only word counts are
+ * Your corrections plus the lists downloaded from your own server. Only word counts are
  * kept for learning, not message text.
  */
 object ClassifierStore {
     private const val PREFS = "organizer_classifier"
     private const val YOURS = "yours"
     private const val SHARED = "shared"
-    private const val SEED = "organizer_seed.csv"
 
     /** Your corrections count for more than the shared model. */
     private const val YOUR_WEIGHT = 3
@@ -48,9 +47,8 @@ object ClassifierStore {
     private fun load(context: Context): ClassifierData {
         val yours = read(context, YOURS)
         val shared = read(context, SHARED)
-        val seed = context.assets.open(SEED).bufferedReader().useLines(SeedData::model)
-        val docs = seed.docs.toMutableMap()
-        val words = seed.words.mapValuesTo(mutableMapOf()) { it.value.toMutableMap() }
+        val docs = mutableMapOf<OrganizerFolder, Int>()
+        val words = mutableMapOf<String, MutableMap<OrganizerFolder, Int>>()
         listOf(shared to 1, yours to YOUR_WEIGHT).forEach { (source, weight) ->
             source.optJSONObject("docs")?.let { addCounts(docs, it, weight) }
             source.optJSONObject("words")?.let { all ->

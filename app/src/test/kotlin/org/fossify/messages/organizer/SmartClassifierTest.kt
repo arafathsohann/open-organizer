@@ -3,7 +3,6 @@ package org.fossify.messages.organizer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.io.File
 
 class SmartClassifierTest {
     private fun folder(sender: String, body: String, data: ClassifierData = ClassifierData()) =
@@ -21,8 +20,28 @@ class SmartClassifierTest {
         )
     }
 
+    @Test fun banglaScamLinkFromPhoneNumberIsSpam() {
+        assertEquals(
+            OrganizerFolder.SPAM,
+            folder("+8801712345678", "আপনি লটারি জিতেছেন, এখানে দেখুন http://bad.example")
+        )
+    }
+
     @Test fun friendSendingALinkIsNotSpam() {
         assertEquals(OrganizerFolder.PERSONAL, folder("+8801712345678", "Look at this http://photos.example"))
+    }
+
+    @Test fun mobileNumberIsPersonalEvenWithBusinessWords() {
+        assertEquals(OrganizerFolder.PERSONAL, folder("+8801712345678", "I sent the payment, is the offer still on?"))
+        assertEquals(OrganizerFolder.PERSONAL, folder("01712-345678", "তোমার বিকাশ নম্বরে টাকা পাঠাব"))
+    }
+
+    @Test fun loginCodeFromAMobileNumberIsStillATransaction() {
+        assertEquals(OrganizerFolder.TRANSACTIONS, folder("+8801712345678", "Your OTP is 123456"))
+    }
+
+    @Test fun shortCodeStillUsesTheKeywords() {
+        assertEquals(OrganizerFolder.PROMOTIONS, folder("16216", "Special offer today"))
     }
 
     @Test fun yourChoiceWinsForThatSender() {
@@ -47,22 +66,6 @@ class SmartClassifierTest {
         )
         val data = ClassifierData(model = model)
         assertEquals(OrganizerFolder.PROMOTIONS, folder("SHOP", "আজই কিনুন, বিশেষ অফার ও ছাড়", data))
-    }
-
-    @Test fun starterMessagesSortUnseenMessagesOnANewInstall() {
-        val data = ClassifierData(model = File("src/main/assets/organizer_seed.csv").useLines(block = SeedData::model))
-        val expected = mapOf(
-            "Ami ashtesi, tumi basay thako" to OrganizerFolder.PERSONAL,
-            "Can you call me after your class?" to OrganizerFolder.PERSONAL,
-            "রাতে বাসায় আসবে তো? কল দিও" to OrganizerFolder.PERSONAL,
-            "Tk 700.00 received from 01800000000. Balance Tk 900.00. TrxID ZZ91AA" to OrganizerFolder.TRANSACTIONS,
-            "Your parcel has been shipped and will arrive today" to OrganizerFolder.TRANSACTIONS,
-            "Weekend offer! Get 40% discount on all shoes, shop today" to OrganizerFolder.PROMOTIONS,
-            "মাত্র ৯৯ টাকায় ৫ জিবি ইন্টারনেট, আজই চালু করুন" to OrganizerFolder.PROMOTIONS,
-            "You have been selected to win a cash prize, send your details" to OrganizerFolder.SPAM,
-            "ঘরে বসে আয় করুন প্রতিদিন ৩০০০ টাকা" to OrganizerFolder.SPAM,
-        )
-        expected.forEach { (body, folder) -> assertEquals(body, folder, folder("SHOP", body, data)) }
     }
 
     @Test fun modelStaysQuietWithoutEnoughData() {

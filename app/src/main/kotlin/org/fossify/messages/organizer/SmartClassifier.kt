@@ -3,7 +3,7 @@ package org.fossify.messages.organizer
 import kotlin.math.exp
 import kotlin.math.ln
 
-enum class VerdictReason { YOUR_CHOICE, SCAM_SIGNS, SENDER_CODE, SENDER_LIST, LEARNED, KEYWORDS }
+enum class VerdictReason { YOUR_CHOICE, SCAM_SIGNS, SENDER_CODE, SENDER_LIST, LEARNED, KEYWORDS, PHONE_NUMBER }
 
 data class Verdict(val folder: OrganizerFolder, val confidence: Int, val reason: VerdictReason)
 
@@ -36,24 +36,6 @@ class WordModel(
     }
 }
 
-/**
- * Parses the labelled starter messages in `assets/organizer_seed.csv`: `folder,sender,"text"`,
- * one per line, with no quotes inside the text. `backend/train.py --csv` reads the same file.
- */
-object SeedData {
-    fun model(lines: Sequence<String>): WordModel {
-        val docs = mutableMapOf<OrganizerFolder, Int>()
-        val words = mutableMapOf<String, MutableMap<OrganizerFolder, Int>>()
-        lines.drop(1).filter { it.isNotBlank() }.forEach { line ->
-            val (name, _, text) = line.split(",", limit = 3)
-            val folder = OrganizerFolder.valueOf(name)
-            docs.merge(folder, 1, Int::plus)
-            Tokenizer.tokens(text).forEach { words.getOrPut(it) { mutableMapOf() }.merge(folder, 1, Int::plus) }
-        }
-        return WordModel(docs, words)
-    }
-}
-
 /** Must stay in step with `tokens()` in backend/model.py. */
 object Tokenizer {
     private val link = Regex("(?i)(?:https?://|www\\.)\\S+")
@@ -82,7 +64,7 @@ object SmartClassifier {
     private val phoneNumber = Regex("^\\+?[0-9 ()-]{7,}$")
     private val link = Regex("(?i)(?:https?://|www\\.|\\bbit\\.ly/|\\btinyurl\\.com/)")
     private val bait = Regex(
-        "(?i)\\b(?:lottery|prize|you(?:'ve| have)? won|claim (?:now|your)|kyc|(?:account|card) (?:is |has been |will be )?(?:blocked|suspended))\\b"
+        "(?i)\\b(?:lottery|prize|you(?:'ve| have)? won|claim (?:now|your)|kyc|(?:account|card) (?:is |has been |will be )?(?:blocked|suspended))\\b|লটারি|জিতেছেন|বন্ধ করা হবে|বন্ধ হয়ে যাবে"
     )
 
     /** The same business sends through several operators, so the operator prefix is dropped. */
@@ -98,7 +80,7 @@ object SmartClassifier {
         }
 
         // checked before the code rule, since scams often mention a "verification"
-        if (phoneNumber.matches(sender.trim()) && link.containsMatchIn(body) && bait.containsMatchIn(body)) {
+        if (phoneNumber.matches(sender.trim()) && link.containsMatchIn(body) && bait.containsMatchIn(OrganizerFolderClassifier.normalize(body))) {
             return Verdict(OrganizerFolder.SPAM, 80, VerdictReason.SCAM_SIGNS)
         }
         if (verification) return Verdict(OrganizerFolder.TRANSACTIONS, 95, VerdictReason.KEYWORDS)
@@ -109,6 +91,11 @@ object SmartClassifier {
         }
         data.sharedSenders[key]?.let { return Verdict(it, 90, VerdictReason.SENDER_LIST) }
 
+        // people write from ordinary numbers, businesses mostly from names and short codes
+        if (phoneNumber.matches(sender.trim()) && sender.count { it.isDigit() } >= MIN_NUMBER_DIGITS) {
+            return Verdict(OrganizerFolder.PERSONAL, 80, VerdictReason.PHONE_NUMBER)
+        }
+
         data.model.predict(body)?.let { (folder, probability) ->
             if (probability >= MIN_PROBABILITY) return Verdict(folder, (probability * 100).toInt().coerceAtMost(99), VerdictReason.LEARNED)
         }
@@ -118,4 +105,5 @@ object SmartClassifier {
     }
 
     private const val MIN_PROBABILITY = 0.85
+    private const val MIN_NUMBER_DIGITS = 10
 }

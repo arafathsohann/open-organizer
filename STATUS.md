@@ -65,20 +65,18 @@ the same turn as any change that adds, removes, or finishes a feature — see
 
 - **Sorting** (`organizer/SmartClassifier.kt`), in this order: your choice for that
   sender, scam signs, login codes, India's TRAI sender suffix (`-P` promotions;
-  `-S`/`-T`/`-G` transactions), the sender list from your server, a word-count Naive
-  Bayes model (starts from the bundled
-  messages), then the keyword rules. Adds a **Spam** tab.
+  `-S`/`-T`/`-G` transactions), the sender list from your server, ordinary mobile numbers (10+ digits, always Personal), a word-count Naive
+  Bayes model (needs 20+ examples), then the keyword rules. Adds a **Spam** tab.
   **Move to folder** (long-press a conversation) records the choice, learns from it and
   shows why it was sorted that way. No language model. Only the latest message of a
   conversation is classified.
-- **Starter messages** (`app/src/main/assets/organizer_seed.csv`): 160 labelled
-  messages written for this project (English, Bangla, romanised Bangla), so sorting
-  works on a new install. They are made up, not real SMS, so accuracy on a real inbox
-  is not measured. Your corrections count three times as much. Unit-tested on 9 unseen
-  messages.
-  On one real Bangladeshi inbox (2,597 messages, compared with another app's tabs) they
-  lowered agreement from 53% to 51%, mostly because the keyword rules are English only.
-  Decide whether to keep them before a release.
+- **Bangla keyword rules** for offers, money movement, login codes and scam wording
+  (`OrganizerFolderClassifier`). No labelled messages ship with the app.
+  On one real Bangladeshi inbox (2,597 messages, compared with SMS Organizer's tabs),
+  per-message agreement rose from 53% to 61% and promotions caught from 45 to 611 of 761.
+  Per conversation it fell from 48% to 36%, largely because SMS Organizer keeps many
+  business offers under Personal. With the mobile number rule added: 61% per message,
+  43% per conversation, 566 of 761 promotions caught (some shops send from mobile numbers).
 - **Automatic reminders**: new SMS with a future appointment, bill due date, travel
   time or dated shipment creates a reminder. On by default; switch in Reminders.
   Promotions and spam are skipped. SMS only, not MMS or existing messages.
@@ -119,8 +117,7 @@ Compared with SMS Organizer 1304.0.1, read from its screens on 26 December 2026:
   swapping the bottom bar positions.
 - A blocked *messages* folder.
 - The conversation screen still uses Fossify's colors, not the inbox palette.
-- Bangla or Hindi keyword rules (rules are English only), and translations of the
-  organizer's own screen text.
+- Hindi keyword rules, and translations of the organizer's own screen text.
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
 absent:
