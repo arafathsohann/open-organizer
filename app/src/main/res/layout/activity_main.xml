@@ -96,6 +96,14 @@
                             android:text="@string/organizer_promotions" />
 
                         <TextView
+                            android:id="@+id/organizer_spam"
+                            style="@style/OrganizerFolderTab"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="8dp"
+                            android:text="@string/organizer_spam" />
+
+                        <TextView
                             android:id="@+id/organizer_starred"
                             style="@style/OrganizerFolderTab"
                             android:layout_width="wrap_content"
@@ -214,6 +222,13 @@
 
         </RelativeLayout>
     </RelativeLayout>
+
+    <include
+        android:id="@+id/bottom_bar"
+        layout="@layout/organizer_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/conversations_fab"

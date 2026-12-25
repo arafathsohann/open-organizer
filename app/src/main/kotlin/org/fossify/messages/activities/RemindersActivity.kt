@@ -10,6 +10,8 @@ import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivityOrganizerListBinding
+import org.fossify.messages.organizer.AutoReminders
+import org.fossify.messages.organizer.BottomBar
 import org.fossify.messages.organizer.OrganizerListAdapter
 import org.fossify.messages.organizer.ReminderDialog
 import org.fossify.messages.organizer.Reminders
@@ -25,7 +27,9 @@ class RemindersActivity : SimpleActivity() {
         setContentView(binding.root)
         binding.organizerToolbar.setTitle(R.string.reminders)
         addMenuItem(binding.organizerToolbar.menu)
-        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.organizerList))
+        addAutomaticItem(binding.organizerToolbar.menu)
+        setupEdgeToEdge(padBottomSystem = listOf(binding.bottomBar.root))
+        BottomBar.setup(this, binding.bottomBar.root, BottomBar.Tab.REMINDERS, binding.organizerWrapper)
         updateTextColors(binding.organizerWrapper)
     }
 
@@ -40,6 +44,18 @@ class RemindersActivity : SimpleActivity() {
             setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
             setOnMenuItemClickListener {
                 ReminderDialog.show(this@RemindersActivity) { refresh() }
+                true
+            }
+        }
+    }
+
+    private fun addAutomaticItem(menu: Menu) {
+        menu.add(R.string.automatic_reminders).apply {
+            isCheckable = true
+            isChecked = AutoReminders.isEnabled(this@RemindersActivity)
+            setOnMenuItemClickListener {
+                it.isChecked = !it.isChecked
+                AutoReminders.setEnabled(this@RemindersActivity, it.isChecked)
                 true
             }
         }

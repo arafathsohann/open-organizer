@@ -27,4 +27,8 @@ class OrganizerFolderClassifierTest {
     @Test fun friendMessageIsPersonal() {
         assertEquals(OrganizerFolder.PERSONAL, OrganizerFolderClassifier.classify("See you at seven"))
     }
+
+    @Test fun utilityBillIsTransactional() {
+        assertEquals(OrganizerFolder.TRANSACTIONS, OrganizerFolderClassifier.classify("Your electricity bill of Tk 850 is due on 12/01/2027"))
+    }
 }

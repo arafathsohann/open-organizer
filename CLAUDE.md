@@ -16,6 +16,10 @@ Claude-specific notes:
 - After any change here, update STATUS.md's "Implemented" / "Not yet implemented"
   lists in the same turn — it is the source of truth for what actually exists, and it
   goes stale fast otherwise.
+- `private-data/` contains real messages with codes and bank details. It stays out of
+  git; report only counts from it. Its `README.md` explains each file.
+- Test sending only on the emulator. Sending from a real phone costs money and reaches
+  real people, so ask first.
 - This is a GPL-3.0 fork of someone else's maintained project. Prefer small, additive
   diffs over refactors of upstream files, so a future re-add of Fossify's repo as a
   remote and merge from it stays tractable, even though no such remote is configured

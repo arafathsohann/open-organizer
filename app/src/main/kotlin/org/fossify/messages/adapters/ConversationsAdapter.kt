@@ -25,6 +25,7 @@ import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.messaging.isShortCodeWithLetters
 import org.fossify.messages.models.Conversation
+import org.fossify.messages.organizer.MoveToFolderDialog
 
 class ConversationsAdapter(
     activity: SimpleActivity,
@@ -84,6 +85,9 @@ class ConversationsAdapter(
             R.id.cab_pin_conversation -> pinConversation(true)
             R.id.cab_unpin_conversation -> pinConversation(false)
             R.id.cab_select_all -> selectAll()
+            R.id.cab_move_to_folder -> MoveToFolderDialog.show(activity, selectedItems) {
+                refreshConversationsAndFinishActMode()
+            }
         }
     }
 

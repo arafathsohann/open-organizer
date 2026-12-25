@@ -10,6 +10,7 @@ import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.highlightTextPart
 import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.messages.R
 import org.fossify.messages.activities.SimpleActivity
 import org.fossify.messages.databinding.ItemSearchResultBinding
 import org.fossify.messages.models.SearchResult
@@ -69,19 +70,19 @@ class SearchResultsAdapter(
         ItemSearchResultBinding.bind(view).apply {
             searchResultTitle.apply {
                 text = searchResult.title.highlightTextPart(textToHighlight, properPrimaryColor)
-                setTextColor(textColor)
+                setTextColor(activity.getColor(R.color.organizer_ink))
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.2f)
             }
 
             searchResultSnippet.apply {
                 text = searchResult.snippet.highlightTextPart(textToHighlight, properPrimaryColor)
-                setTextColor(textColor)
+                setTextColor(activity.getColor(R.color.organizer_ink))
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.9f)
             }
 
             searchResultDate.apply {
                 text = searchResult.date
-                setTextColor(textColor)
+                setTextColor(activity.getColor(R.color.organizer_ink))
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 0.8f)
             }
 

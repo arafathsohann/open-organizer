@@ -4,7 +4,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-enum class InsightType { TRANSACTION, APPOINTMENT, SHIPMENT }
+enum class InsightType { TRANSACTION, APPOINTMENT, SHIPMENT, BILL, TRAVEL }
 
 data class Insight(
     val type: InsightType,
@@ -22,6 +22,8 @@ object InsightExtractor {
     private val appointment = Regex("(?i)\\b(?:appointment|consultation)\\b")
     private val medical = Regex("(?i)(?:\\bdoctor\\b|\\bclinic\\b|\\bhospital\\b|\\bdentist\\b|\\bdr\\.\\s*[a-z]{3,})")
     private val shipment = Regex("(?i)\\b(?:shipment|shipped|parcel|courier|out for delivery|delivered|dispatched)\\b")
+    private val due = Regex("(?i)\\b(?:due (?:on|date|by)|is due|due:|last date|pay (?:by|before))")
+    private val travel = Regex("(?i)\\b(?:flight|train|pnr|boarding|departure|departs)\\b")
     private val reference = Regex("(?i)\\b(?:trx\\s?id|txn(?:\\s?id)?|ref(?:erence)?(?:\\s?no)?|tracking(?:\\s?(?:id|no|number))?|awb|order(?:\\s?(?:id|no))?|pnr)\\b\\.?\\s*[:#-]?\\s*((?=[a-z-]*\\d)[a-z0-9-]{5,})")
 
     private const val MONTHS = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
@@ -43,6 +45,13 @@ object InsightExtractor {
 
         val money = amount.find(body)?.value
         val isCredit = credit.containsMatchIn(body)
+        if (date != null && due.containsMatchIn(body) && !body.contains("debited", true) && !body.contains("credited", true)) {
+            return Insight(InsightType.BILL, money, reference = ref, dateTime = date.atTime(9, 0))
+        }
+        val time = findTime(body)
+        if (date != null && time != null && travel.containsMatchIn(body)) {
+            return Insight(InsightType.TRAVEL, reference = ref, dateTime = date.atTime(time))
+        }
         if (money != null && (isCredit || debit.containsMatchIn(body))) {
             // "debited ... and credited to merchant" is still money leaving the account
             return Insight(InsightType.TRANSACTION, money, isCredit && !body.contains("debited", true), ref)

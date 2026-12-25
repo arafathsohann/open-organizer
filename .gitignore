@@ -14,3 +14,6 @@ fastlane/report.xml
 
 # Decompiled-APK research material, not part of the app source
 /reference/
+
+# Personal SMS export and labels. Never commit.
+/private-data/

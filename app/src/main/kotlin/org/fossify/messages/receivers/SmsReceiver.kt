@@ -26,6 +26,7 @@ import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
 import org.fossify.messages.models.Message
+import org.fossify.messages.organizer.AutoReminders
 
 class SmsReceiver : BroadcastReceiver() {
 
@@ -152,5 +153,7 @@ class SmsReceiver : BroadcastReceiver() {
             threadId = threadId,
             bitmap = bitmap
         )
+
+        runCatching { AutoReminders.onMessage(context, address, body, date) }
     }
 }

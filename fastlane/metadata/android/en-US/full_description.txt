@@ -1,0 +1,24 @@
+Open Organizer is an SMS and MMS app that keeps your inbox tidy.
+
+Sorted folders
+• Personal, Transactions, Promotions, Spam and Starred
+• Sorting happens on your phone
+• Move a conversation to another folder and the app remembers that sender and learns from it
+
+Reminders
+• Created automatically for appointments, bills, travel and deliveries found in new messages
+• Add your own, or turn the automatic ones off
+
+More
+• Transactions, appointments and shipments collected on one screen
+• Read a message aloud, or translate it
+• Password-protected backup to a file or folder you choose
+• Blocked numbers and keywords, recycle bin, archive and scheduled messages
+
+Private by default
+No ads and no trackers. The app contacts no server unless you set up your own. With your own server you can translate messages and, if you choose, share folder corrections to improve sorting.
+
+Sorting and reminders are made from keyword rules and your corrections, so they can be wrong. Check important dates against the original message.
+
+Open source under GPL-3.0, based on Fossify Messages:
+https://github.com/arafathsohann/open-organizer

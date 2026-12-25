@@ -10,19 +10,31 @@
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView" />
     <item
+        android:id="@+id/mark_all_read"
+        android:title="@string/mark_all_read"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/refresh_messages"
+        android:title="@string/refresh_messages"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/show_blocked"
+        android:title="@string/blocked_numbers"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/show_insights"
         android:showAsAction="never"
         android:title="@string/insights"
         app:showAsAction="never" />
     <item
-        android:id="@+id/show_reminders"
-        android:showAsAction="never"
-        android:title="@string/reminders"
-        app:showAsAction="never" />
-    <item
         android:id="@+id/show_encrypted_backup"
         android:showAsAction="never"
         android:title="@string/encrypted_backup"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/show_server"
+        android:showAsAction="never"
+        android:title="@string/own_server"
         app:showAsAction="never" />
     <item
         android:id="@+id/show_recycle_bin"
@@ -33,6 +45,14 @@
         android:id="@+id/show_archived"
         android:showAsAction="never"
         android:title="@string/show_archived_conversations"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/invite_friends"
+        android:title="@string/invite_friends"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/send_feedback"
+        android:title="@string/send_feedback"
         app:showAsAction="never" />
     <item
         android:id="@+id/settings"

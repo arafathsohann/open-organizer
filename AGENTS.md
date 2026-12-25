@@ -27,7 +27,8 @@ See [DECISION.md](DECISION.md) for why this base was chosen and
 
 - `app/src/main/kotlin/org/fossify/messages/organizer/` — new package, isolated from
   upstream Fossify code. `OrganizerFolder` (enum) + `OrganizerFolderClassifier`
-  (regex-based preview classifier) live here.
+  (regex keyword rules) live here; `SmartClassifier` layers sender choices and learning on top.
+  `backend/` is the optional self-hosted server; keep `Tokenizer` and `backend/model.py` in step.
 - `app/src/test/kotlin/org/fossify/messages/organizer/` — JUnit tests for the above
   (`OrganizerFolderClassifierTest`, 6 cases).
 - Upstream files touched directly (keep these diffs small and mergeable):
@@ -39,6 +40,13 @@ See [DECISION.md](DECISION.md) for why this base was chosen and
   row/header styling for the SMS-Organizer-style redesign).
 - Prefer adding new behavior in `organizer/` and wiring it into upstream activities
   with minimal, reviewable edits, rather than rewriting upstream classes.
+
+- The bottom bar is `res/layout/organizer_bottom_bar.xml` + `organizer/BottomBar.kt`,
+  included by `activity_main.xml` and `activity_organizer_list.xml`. Extra inbox menu
+  actions go in `organizer/InboxMenu.kt`.
+- `private-data/` (gitignored) holds the owner's real SMS export and SMS Organizer
+  folder labels, for measuring sorting accuracy. Never commit it, quote its contents,
+  or copy real messages into `app/`, tests or docs.
 
 ## Build & test
 

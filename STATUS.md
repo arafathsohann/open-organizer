@@ -1,6 +1,6 @@
 # STATUS.md
 
-**Updated:** 24 December 2026
+**Updated:** 26 December 2026
 
 Source of truth for what actually exists in this fork right now. Update this file in
 the same turn as any change that adds, removes, or finishes a feature — see
@@ -19,8 +19,7 @@ the same turn as any change that adds, removes, or finishes a feature — see
   Organizer; Fossify's CI (`.github/`), release tooling (`.fossify/`, `CHANGELOG.md`),
   contribution docs (`CODEOWNERS`, `CONTRIBUTING.md`), and Play/F-Droid publishing
   assets (`fastlane/`, `graphics/`, `Gemfile*`) were removed as not applicable to
-  this fork (12 December 2026). **Not yet done:** store graphics and
-  listing text for Open Organizer itself.
+  this fork (12 December 2026).
 
 ## Implemented
 
@@ -64,8 +63,32 @@ the same turn as any change that adds, removes, or finishes a feature — see
   a password, plus an optional daily automatic backup into a chosen folder (one
   file per weekday). No cloud upload. Compile-checked only, QA pending.
 
-- **Backend interface only**: `organizer/ClassificationFeedback.kt` is an unused
-  no-op placeholder. There is no server and no network call.
+- **Sorting** (`organizer/SmartClassifier.kt`), in this order: your choice for that
+  sender, scam signs, login codes, India's TRAI sender suffix (`-P` promotions;
+  `-S`/`-T`/`-G` transactions), the sender list from your server, a word-count Naive
+  Bayes model (starts from the bundled
+  messages), then the keyword rules. Adds a **Spam** tab.
+  **Move to folder** (long-press a conversation) records the choice, learns from it and
+  shows why it was sorted that way. No language model. Only the latest message of a
+  conversation is classified.
+- **Starter messages** (`app/src/main/assets/organizer_seed.csv`): 160 labelled
+  messages written for this project (English, Bangla, romanised Bangla), so sorting
+  works on a new install. They are made up, not real SMS, so accuracy on a real inbox
+  is not measured. Your corrections count three times as much. Unit-tested on 9 unseen
+  messages.
+  On one real Bangladeshi inbox (2,597 messages, compared with another app's tabs) they
+  lowered agreement from 53% to 51%, mostly because the keyword rules are English only.
+  Decide whether to keep them before a release.
+- **Automatic reminders**: new SMS with a future appointment, bill due date, travel
+  time or dated shipment creates a reminder. On by default; switch in Reminders.
+  Promotions and spam are skipped. SMS only, not MMS or existing messages.
+- **Translation**: uses your own server when one is set up, otherwise a translator app.
+- **Self-hosted server** (`backend/`, optional): translation through LibreTranslate,
+  correction collection, and sorting lists built with `train.py`. Menu → My server.
+  The app now has the `INTERNET` permission and contacts only that server. Release
+  builds require HTTPS. **Not deployed anywhere.**
+- **Store listing**: `fastlane/metadata/android/en-US/` (text, icon, feature graphic,
+  four screenshots) and `store/PRIVACY.md`. Not submitted to any store.
 
 - **Launcher icon**: a message bubble in a folder (foreground and monochrome
   layers, shared by all color variants).
@@ -75,23 +98,59 @@ the same turn as any change that adds, removes, or finishes a feature — see
   row is gone from Settings. Internal namespace stays `org.fossify.messages`.
   Compile-checked only.
 
+- **Bottom bar** (`organizer/BottomBar.kt`): Messages, Reminders, Finance.
+- **Finance tab**: detected transactions with this month's money in and out per
+  currency (`organizer/FinanceSummary.kt`, `InsightsActivity` with `EXTRA_FINANCE`).
+  Latest 2000 inbox SMS. No accounts, balances, cards or charts.
+- **Menu additions** (`organizer/InboxMenu.kt`): Mark all as read, Refresh, Blocked
+  (the blocked *numbers* list, not blocked messages), Invite friends, Feedback (GitHub
+  issues). Reminders moved from the menu to the bottom bar.
+- **Search**: rounded search field; result text is now readable in the light inbox.
+
 ## Not yet implemented
+
+Compared with SMS Organizer 1304.0.1, read from its screens on 26 December 2026:
+
+- Message rules: auto-delete old OTP, promotional and blocked messages.
+- Notification switches for promotional, OTP and reminder messages, and lock screen wake.
+- Swipe actions: change tabs on swipe, or left to mark read and right to move.
+- Unread-only filter; reminder history; choosing the SIM phone number.
+- Named themes (Ours has Fossify's color customization), a quick replies switch, and
+  swapping the bottom bar positions.
+- A blocked *messages* folder.
+- The conversation screen still uses Fossify's colors, not the inbox palette.
+- Bangla or Hindi keyword rules (rules are English only), and translations of the
+  organizer's own screen text.
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
 absent:
 
-- Travel/finance cards (only transaction, appointment and shipment extraction exists).
-- Automatic reminders (the user has to add them; nothing is created unprompted).
+- Travel/finance cards (Insights is still a plain list).
 - Cloud (Google Drive) backup.
 - Country-specific features (India train/CBSE/NEET links, etc.).
-- Built-in translation and speech-to-text.
-- Self-hosted capability/live-data backend integration. A prototype FastAPI service
-  (`/health`, country capability endpoints) existed in the now-deleted
-  `kotlin-rewrite/backend/`; it would need to be rebuilt from scratch if this
-  direction is pursued.
-- Store graphics and listing text for the "Open Organizer" rebrand.
+- Speech-to-text.
+- A larger starting data set taken from real, permitted messages (Hindi is not
+  covered). Do not use data or rules
+  taken from Microsoft SMS Organizer (its `.model` files are also encrypted).
 
 ## Build/test status
+
+**26 December 2026, later:** Foss debug build and unit tests passed. On LDPlayer 9:
+bottom bar, Finance totals, search, Mark all as read, Blocked, sending an SMS (shows
+sent; the emulator cannot prove delivery) and a scheduled SMS sent on time with the app
+in the background. Installed on one Android 13 phone without opening it again after the
+last build. Refresh, Invite friends and Feedback were not tapped. No SMS was sent from a
+real SIM.
+
+**26 December 2026 (uncommitted work):** Foss debug build and unit tests passed, and the
+backend's 4 tests passed. On LDPlayer 9 (Android 9) with test SMS delivered to the app:
+automatic appointment, bill and shipment reminders, the Spam tab, Move to folder, My
+server settings, correction upload, list download, and translation against a local
+stand-in for LibreTranslate. **Not tested:** the Docker setup, real LibreTranslate,
+HTTPS, the Gplay build, and release builds. Gradle ran out of memory with the project's
+8 GB heap on this 16 GB PC; `-Dorg.gradle.jvmargs=-Xmx2560m` worked.
+
+Earlier runs:
 
 Verified on 24 December 2026 at `8f0bdaf7` using Android Studio's bundled JDK
 and the local Android SDK.
@@ -134,8 +193,8 @@ Verified the light and dark palettes and restored LDPlayer's display settings.
 
 ## Git status
 
-Work is on `main`. The organizer features above were added after the last
-verified run described here and still need QA.
+Work is on `main`. Insights, read aloud, encrypted backup and the About
+dialog have not had device QA.
 
 ## Workspace layout note
 

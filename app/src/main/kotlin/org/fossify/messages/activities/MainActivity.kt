@@ -67,7 +67,10 @@ import org.fossify.messages.models.Events
 import org.fossify.messages.models.Message
 import org.fossify.messages.models.SearchResult
 import org.fossify.messages.organizer.OrganizerFolder
-import org.fossify.messages.organizer.OrganizerFolderClassifier
+import org.fossify.messages.organizer.BottomBar
+import org.fossify.messages.organizer.ClassifierStore
+import org.fossify.messages.organizer.InboxMenu
+import org.fossify.messages.organizer.ServerDialog
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -96,9 +99,10 @@ class MainActivity : SimpleActivity() {
 
         setupEdgeToEdge(
             padTopSystem = listOf(binding.organizerAppBar),
-            padBottomImeAndSystem = listOf(binding.conversationsList, binding.searchResultsList),
-            moveBottomSystem = listOf(binding.conversationsFab)
+            padBottomImeAndSystem = listOf(binding.searchResultsList),
+            padBottomSystem = listOf(binding.bottomBar.root)
         )
+        BottomBar.setup(this, binding.bottomBar.root, BottomBar.Tab.MESSAGES, binding.mainNestedScrollview, binding.conversationsFab)
 
         checkAndDeleteOldRecycleBinMessages()
         clearAllMessagesIfNeeded {
@@ -169,7 +173,7 @@ class MainActivity : SimpleActivity() {
         binding.mainMenu.inflateMenu(R.menu.menu_main)
         searchMenuItem = binding.mainMenu.menu.findItem(R.id.organizer_search)
         (searchMenuItem.actionView as SearchView).apply {
-            queryHint = getString(org.fossify.commons.R.string.search)
+            InboxMenu.styleSearch(this)
             maxWidth = Int.MAX_VALUE
             setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                 override fun onQueryTextSubmit(query: String): Boolean {
@@ -198,8 +202,13 @@ class MainActivity : SimpleActivity() {
         binding.mainMenu.setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.show_insights -> startActivity(android.content.Intent(this, InsightsActivity::class.java))
-                R.id.show_reminders -> startActivity(android.content.Intent(this, RemindersActivity::class.java))
+                R.id.mark_all_read -> InboxMenu.markAllRead(this) { getCachedConversations() }
+                R.id.refresh_messages -> getCachedConversations()
+                R.id.show_blocked -> InboxMenu.openBlocked(this)
+                R.id.invite_friends -> InboxMenu.invite(this)
+                R.id.send_feedback -> InboxMenu.feedback(this)
                 R.id.show_encrypted_backup -> startActivity(android.content.Intent(this, EncryptedBackupActivity::class.java))
+                R.id.show_server -> ServerDialog.show(this)
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
                 R.id.settings -> launchSettings()
@@ -424,6 +433,7 @@ class MainActivity : SimpleActivity() {
             binding.organizerPersonal to OrganizerFolder.PERSONAL,
             binding.organizerTransactions to OrganizerFolder.TRANSACTIONS,
             binding.organizerPromotions to OrganizerFolder.PROMOTIONS,
+            binding.organizerSpam to OrganizerFolder.SPAM,
             binding.organizerStarred to OrganizerFolder.STARRED,
         )
         tabs.forEach { (view, folder) ->
@@ -441,7 +451,7 @@ class MainActivity : SimpleActivity() {
             when (selectedOrganizerFolder) {
                 OrganizerFolder.ALL -> true
                 OrganizerFolder.STARRED -> config.pinnedConversations.contains(conversation.threadId.toString())
-                else -> OrganizerFolderClassifier.classify(conversation.snippet) == selectedOrganizerFolder
+                else -> ClassifierStore.classify(this, conversation.phoneNumber, conversation.snippet).folder == selectedOrganizerFolder
             }
         }.toCollection(ArrayList())
     }
@@ -503,6 +513,7 @@ class MainActivity : SimpleActivity() {
 
     private fun setInboxSearchVisible(visible: Boolean) {
         binding.searchHolder.beVisibleIf(visible)
+        binding.bottomBar.root.beVisibleIf(!visible)
         binding.mainHolder.beVisibleIf(!visible)
         binding.conversationsFab.beVisibleIf(!visible)
         lastSearchedText = ""

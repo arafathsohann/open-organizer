@@ -40,4 +40,39 @@ Licensed under GPL-3.0, with no warranty:
 https://www.gnu.org/licenses/gpl-3.0.html
 
 Also uses Fossify Commons (GPL-3.0), android-smsmms (Apache 2.0), EventBus (Apache 2.0) and IndicatorFastScroll (MIT).</string>
+    <string name="organizer_spam">Spam</string>
+    <string name="move_to_folder">Move to folder</string>
+    <string name="sorted_as">%1$s (%2$d%% sure: %3$s)</string>
+    <string-array name="verdict_reasons">
+        <item>your choice</item>
+        <item>scam signs</item>
+        <item>sender code</item>
+        <item>sender list</item>
+        <item>learned</item>
+        <item>keywords</item>
+    </string-array>
+    <string name="bill_due">Bill due</string>
+    <string name="travel">Travel</string>
+    <string name="automatic_reminders">Create automatically</string>
+    <string name="own_server">My server</string>
+    <string name="own_server_explanation">Optional. With a server you host yourself, Translate sends the chosen message to it. Sharing corrections sends the sender name or number and the message text, with numbers and links removed. Names in the text are not removed.</string>
+    <string name="server_address">https://your-server.example</string>
+    <string name="server_key">API key</string>
+    <string name="share_corrections">Share my folder corrections</string>
+    <string name="server_needs_https">The address must start with https://</string>
+    <string name="update_lists">Update lists</string>
+    <string name="lists_updated">Sorting lists updated</string>
+    <string name="translating">Translating…</string>
+    <string name="bar_messages">Messages</string>
+    <string name="finance">Finance</string>
+    <string name="search_messages">Search messages</string>
+    <string name="mark_all_read">Mark all as read</string>
+    <string name="refresh_messages">Refresh messages</string>
+    <string name="blocked_numbers">Blocked</string>
+    <string name="invite_friends">Invite friends</string>
+    <string name="invite_text">Try Open Organizer, an SMS app that sorts your messages: %s</string>
+    <string name="send_feedback">Feedback</string>
+    <string name="finance_this_month">This month · %s</string>
+    <string name="finance_totals">In %1$s · Out %2$s</string>
+    <string name="no_transactions">No transactions found in your messages yet.</string>
 </resources>
