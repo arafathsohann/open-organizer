@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Organizer — a tidy, private SMS app for Android</title>
+<meta name="description" content="Open Organizer sorts your SMS/MMS inbox into Personal, Transactions, Promotions, Spam and Starred automatically, plus reminders — free, open source, no ads or trackers.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      Open Organizer
+    </a>
+    <nav class="site">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#get-it">Get it</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="https://github.com/arafathsohann/open-organizer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>📨 A tidy inbox for the texts that actually matter</h1>
+    <p class="tagline">
+      Open Organizer sorts SMS into Personal, Transactions, Promotions, Spam and
+      Starred on your phone, reminds you about bills and appointments it finds
+      in your messages, and never phones home. Free and open source.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#get-it">⬇️ Get the app</a>
+      <a class="btn ghost" href="https://github.com/arafathsohann/open-organizer">⭐ View on GitHub</a>
+      <a class="btn ghost" href="feedback.html">💬 Send feedback</a>
+    </div>
+    <img class="feature-graphic" src="assets/feature-graphic.png" alt="Open Organizer feature graphic">
+    <div class="folders">
+      <span class="folder-chip">🗂️ All</span>
+      <span class="folder-chip">🙂 Personal</span>
+      <span class="folder-chip">💳 Transactions</span>
+      <span class="folder-chip">🏷️ Promotions</span>
+      <span class="folder-chip">🚫 Spam</span>
+      <span class="folder-chip">⭐ Starred</span>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">Dual-SIM, MMS, delivery reports and the rest of ordinary texting already just works.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="emoji">🗂️</span>
+        <h3>Automatic sorting</h3>
+        <p>Every conversation lands in Personal, Transactions, Promotions, Spam or Starred — classified on your phone from the latest message, no cloud involved. Move one to teach it for next time.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">⏰</span>
+        <h3>Reminders</h3>
+        <p>Appointments, bills, travel times and deliveries found in new messages get a reminder automatically. Add your own, or turn the automatic ones off.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">💰</span>
+        <h3>Finance tab</h3>
+        <p>A running total of money in and out per currency, pulled from the transaction messages the app already recognizes.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🔎</span>
+        <h3>Insights</h3>
+        <p>Transactions, appointments and shipments collected on one screen, instead of scattered across the inbox.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🔊</span>
+        <h3>Read aloud &amp; translate</h3>
+        <p>Long-press any message to have it read aloud or handed to a translator app — no proprietary ML bundled in.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🔐</span>
+        <h3>Encrypted backup</h3>
+        <p>AES-256-GCM export and restore of your SMS/MMS with a password, plus an optional daily automatic backup to a folder you choose. No cloud upload.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🙈</span>
+        <h3>Private by default</h3>
+        <p>No ads, no trackers. The app contacts no server unless you set up your own, optionally, for translation and sorting improvements.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🧩</span>
+        <h3>Open source, GPL-3.0</h3>
+        <p>All source is here — read it, build it, change it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">The sorted inbox, folder tabs and bottom bar in action.</p>
+  </div>
+  <div class="screenshots wrap">
+    <img src="assets/screenshots/1.png" alt="Open Organizer screenshot 1" loading="lazy">
+    <img src="assets/screenshots/2.png" alt="Open Organizer screenshot 2" loading="lazy">
+    <img src="assets/screenshots/3.png" alt="Open Organizer screenshot 3" loading="lazy">
+    <img src="assets/screenshots/4.png" alt="Open Organizer screenshot 4" loading="lazy">
+  </div>
+</section>
+
+<section id="get-it">
+  <div class="wrap">
+    <h2>Get it</h2>
+    <p class="lead">No store listing yet — build it yourself from source, it only takes a few minutes.</p>
+    <div class="panel">
+      <h3>📦 Build from source</h3>
+      <pre><code>git clone https://github.com/arafathsohann/open-organizer.git
+cd open-organizer
+./gradlew assembleFossDebug</code></pre>
+      <p>The debug APK lands in <code>app/build/outputs/apk/foss/debug/</code>. See the
+      repo's <a href="https://github.com/arafathsohann/open-organizer/blob/main/README.md">README</a>
+      for the full build/test setup.</p>
+      <p class="hint">Sorting and reminders are made from keyword rules and your own corrections, so
+      they can be wrong — always check important dates against the original message.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      Open Organizer is free software under GPL-3.0.
+      Not affiliated with Google or Microsoft SMS Organizer.
+    </p>
+    <p>
+      <a href="https://github.com/arafathsohann/open-organizer">Source on GitHub</a>
+      · <a href="feedback.html">Feedback</a>
+      · <a href="https://github.com/arafathsohann/open-organizer/issues">Issues</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

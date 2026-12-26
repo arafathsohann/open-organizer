@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Open Organizer: a message bubble inside a folder -->
+<!-- Open Organizer: themed (single colour) version of the launcher icon -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#ffffff"
-        android:fillType="evenOdd"
-        android:pathData="M32,34 H48 L54,40 H76 Q80,40 80,44 V70 Q80,74 76,74 H32 Q28,74 28,70 V38 Q28,34 32,34 Z M40,47 H68 V63 H52 L45,69 V63 H40 Z" />
+    <group android:scaleX="0.0812" android:scaleY="0.0812" android:translateX="3.9" android:translateY="2.84">
+        <path android:fillColor="#ffffff" android:pathData="M273,665C273,571 350,494 445,494H710C788,494 852,558 852,636V725C852,803 788,867 710,867H495C470,868 462,878 445,890L378,938C355,954 338,940 341,915L352,858C353,848 350,843 340,836C299,806 273,757 273,704Z" />
+        <path android:strokeColor="#ffffff" android:strokeWidth="44" android:strokeLineCap="round"
+            android:pathData="M450,430H775C842,430 897,485 897,552V740" />
+        <path android:strokeColor="#ffffff" android:strokeWidth="44" android:strokeLineCap="round"
+            android:pathData="M510,341H838C908,341 964,397 964,467V650" />
+    </group>
 </vector>

@@ -22,7 +22,9 @@ Open Organizer is a fork of **[Fossify Messages](https://github.com/FossifyOrg/M
 no-ads, no-tracking Android apps. All credit for the underlying SMS/MMS
 engineering — dual-SIM handling, multipart MMS, delivery reports, group
 messaging, search, scheduling, blocking, quick replies, backup/restore — belongs
-to Fossify and its contributors. That work is the hard, already-solved part of
+to Fossify and its contributors, and so does
+[Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0), the shared
+library the app uses. Their work is the hard, already-solved part of
 building a messaging app, and this project exists specifically so it doesn't
 have to be redone from scratch (see [DECISION.md](DECISION.md) for the full
 reasoning behind forking rather than writing a new app).

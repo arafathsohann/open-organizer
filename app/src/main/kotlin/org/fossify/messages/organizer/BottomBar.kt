@@ -3,9 +3,11 @@ package org.fossify.messages.organizer
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.graphics.drawable.DrawableCompat
 import org.fossify.messages.R
 import org.fossify.messages.activities.InsightsActivity
 import org.fossify.messages.activities.MainActivity
@@ -25,9 +27,11 @@ object BottomBar {
         items.forEach { (id, tab) ->
             bar.findViewById<TextView>(id).apply {
                 val selected = tab == current
-                setTextColor(activity.getColor(if (selected) R.color.organizer_accent else R.color.organizer_ink))
+                val color = activity.getColor(if (selected) R.color.organizer_accent else R.color.organizer_ink)
+                setTextColor(color)
                 setTypeface(null, if (selected) Typeface.BOLD else Typeface.NORMAL)
                 isSelected = selected
+                tintTopDrawable(color)
                 setOnClickListener { if (!selected) open(activity, tab) }
             }
         }
@@ -42,6 +46,14 @@ object BottomBar {
                     view.post { view.requestLayout() }
                 }
             }
+        }
+    }
+
+    private fun TextView.tintTopDrawable(color: Int) {
+        val icon: Drawable? = compoundDrawablesRelative[1]
+        if (icon != null) {
+            val tinted = icon.mutate()
+            DrawableCompat.setTint(tinted, color)
         }
     }
 

@@ -20,5 +20,5 @@ No ads and no trackers. The app contacts no server unless you set up your own. W
 
 Sorting and reminders are made from keyword rules and your corrections, so they can be wrong. Check important dates against the original message.
 
-Open source under GPL-3.0, based on Fossify Messages:
+Open source under GPL-3.0:
 https://github.com/arafathsohann/open-organizer

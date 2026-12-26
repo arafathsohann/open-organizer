@@ -88,15 +88,33 @@ the same turn as any change that adds, removes, or finishes a feature — see
 - **Store listing**: `fastlane/metadata/android/en-US/` (text, icon, feature graphic,
   four screenshots) and `store/PRIVACY.md`. Not submitted to any store.
 
-- **Launcher icon**: a message bubble in a folder (foreground and monochrome
-  layers, shared by all color variants).
+- **Launcher icon**: three message bubbles (white, amber, coral) stacked on an
+  indigo-to-violet gradient, drawn as vectors, with a single-color themed version.
+  The color variants keep the same bubbles on their own background color. The store
+  icon is updated; the feature graphic still shows the old artwork.
+- **Release build**: the Foss release is signed with a local key (`keystore.jks` and
+  `keystore.properties`, both gitignored). On 26 December 2026 it was installed on an
+  Android 13 phone and started without a crash; its screens were not tested.
 
 - **Fossify branding removed from the UI:** About is now a short Open Organizer
-  dialog with the required GPL-3.0 credit and source link; the "Thank You" purchase
+  dialog with the GPL-3.0 modification notice and source link. Fossify is named
+  only in the README, not in About, the store description or `docs/`; the "Thank You" purchase
   row is gone from Settings. Internal namespace stays `org.fossify.messages`.
   Compile-checked only.
 
-- **Bottom bar** (`organizer/BottomBar.kt`): Messages, Reminders, Finance.
+- **Bottom bar** (`organizer/BottomBar.kt`): Messages, Reminders, Finance, each with a
+  Fluent UI System Icon (MIT), outline when idle and filled when selected, tinted to
+  match the text color. The All and Spam folder tabs use Fluent icons too. The bar was
+  checked on an Android 13 phone (Messages screen only).
+- **Personal is the default inbox tab** on launch (`MainActivity.selectedOrganizerFolder`),
+  not All.
+- **Icons on every folder tab**: All and Spam now have icons (`organizer_all_icon.xml`,
+  `organizer_spam_icon.xml`), matching the existing Personal/Transactions/Promotions/Starred
+  set.
+- **GitHub Pages site** (`docs/`, served from `main`'s `/docs` once Pages is turned on
+  in repo settings): a landing page (`index.html`) built from the fastlane store
+  assets, and a static feedback page (`feedback.html`) that opens a pre-filled GitHub
+  issue — no backend, no data collected by the page itself.
 - **Finance tab**: detected transactions with this month's money in and out per
   currency (`organizer/FinanceSummary.kt`, `InsightsActivity` with `EXTRA_FINANCE`).
   Latest 2000 inbox SMS. No accounts, balances, cards or charts.
@@ -144,7 +162,7 @@ backend's 4 tests passed. On LDPlayer 9 (Android 9) with test SMS delivered to t
 automatic appointment, bill and shipment reminders, the Spam tab, Move to folder, My
 server settings, correction upload, list download, and translation against a local
 stand-in for LibreTranslate. **Not tested:** the Docker setup, real LibreTranslate,
-HTTPS, the Gplay build, and release builds. Gradle ran out of memory with the project's
+HTTPS, the Gplay build, and release builds (a Foss release was installed later that day). Gradle ran out of memory with the project's
 8 GB heap on this 16 GB PC; `-Dorg.gradle.jvmargs=-Xmx2560m` worked.
 
 Earlier runs:

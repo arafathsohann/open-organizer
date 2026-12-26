@@ -82,7 +82,7 @@ class MainActivity : SimpleActivity() {
     private var storedFontSize = 0
     private var lastSearchedText = ""
     private var bus: EventBus? = null
-    private var selectedOrganizerFolder = OrganizerFolder.ALL
+    private var selectedOrganizerFolder = OrganizerFolder.PERSONAL
     private var loadedConversations = arrayListOf<Conversation>()
 
     private val binding by viewBinding(ActivityMainBinding::inflate)

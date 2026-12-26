@@ -10,30 +10,42 @@
     <TextView
         android:id="@+id/bar_messages"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="64dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackground"
         android:gravity="center"
+        android:drawablePadding="2dp"
+        android:drawableTop="@drawable/organizer_bar_messages_icon"
         android:text="@string/bar_messages"
-        android:textSize="14sp" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/bar_reminders"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="64dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackground"
         android:gravity="center"
+        android:drawablePadding="2dp"
+        android:drawableTop="@drawable/organizer_bar_reminders_icon"
         android:text="@string/reminders"
-        android:textSize="14sp" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/bar_finance"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="64dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
         android:layout_weight="1"
         android:background="?attr/selectableItemBackground"
         android:gravity="center"
+        android:drawablePadding="2dp"
+        android:drawableTop="@drawable/organizer_bar_finance_icon"
         android:text="@string/finance"
-        android:textSize="14sp" />
+        android:textSize="12sp" />
 </LinearLayout>

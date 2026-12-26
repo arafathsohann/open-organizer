@@ -34,12 +34,12 @@
 Source code:
 https://github.com/arafathsohann/open-organizer
 
-Based on Fossify Messages (https://github.com/FossifyOrg/Messages), modified. Copyright remains with its authors and contributors.
+Modified from an existing GPL-3.0 app. Copyright remains with its authors and contributors, who are credited in the README at the source link.
 
 Licensed under GPL-3.0, with no warranty:
 https://www.gnu.org/licenses/gpl-3.0.html
 
-Also uses Fossify Commons (GPL-3.0), android-smsmms (Apache 2.0), EventBus (Apache 2.0) and IndicatorFastScroll (MIT).</string>
+Also uses android-smsmms (Apache 2.0), EventBus (Apache 2.0) and IndicatorFastScroll (MIT).</string>
     <string name="organizer_spam">Spam</string>
     <string name="move_to_folder">Move to folder</string>
     <string name="sorted_as">%1$s (%2$d%% sure: %3$s)</string>

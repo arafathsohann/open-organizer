@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — Open Organizer</title>
+<meta name="description" content="Report a bug or suggest a feature for Open Organizer. Opens a pre-filled GitHub issue — no account data is collected by this page.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      Open Organizer
+    </a>
+    <nav class="site">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#screenshots">Screenshots</a>
+      <a href="index.html#get-it">Get it</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="https://github.com/arafathsohann/open-organizer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>💬 Feedback &amp; bug reports</h2>
+    <p class="lead">
+      Open Organizer has no server of its own, so this form doesn't either — it
+      just opens a pre-filled bug report or feature request as a GitHub issue
+      for you to review and submit. Nothing is sent until you click "Submit new
+      issue" on GitHub.
+    </p>
+
+    <div class="panel">
+      <form id="feedback-form">
+        <label for="kind">What kind of feedback is this?</label>
+        <select id="kind">
+          <option value="bug">🐛 Bug report</option>
+          <option value="feature">✨ Feature request</option>
+          <option value="sorting">🗂️ Wrong folder / sorting mistake</option>
+          <option value="other">🗨️ Something else</option>
+        </select>
+
+        <label for="title">Short summary</label>
+        <input type="text" id="title" placeholder="e.g. Bank OTP landed in Promotions instead of Transactions" required>
+
+        <label for="details">Details</label>
+        <textarea id="details" placeholder="What happened, what you expected, and steps to reproduce if you have them. Please don't paste real message contents or phone numbers here — describe them instead (e.g. 'a bank OTP', 'a delivery notice')." required></textarea>
+        <p class="hint">This page can't see your messages — it only sees what you type above.</p>
+
+        <label for="app-version">App version / build (optional)</label>
+        <input type="text" id="app-version" placeholder="e.g. debug build from 26 Dec 2026, or commit hash">
+
+        <div class="cta-row" style="justify-content: flex-start; margin-top: 22px;">
+          <button type="submit" class="btn primary">📝 Open pre-filled GitHub issue</button>
+        </div>
+      </form>
+
+      <div class="alt-feedback">
+        Prefer not to use GitHub? You can also browse or search
+        <a href="https://github.com/arafathsohann/open-organizer/issues">existing issues</a>
+        directly, or use the in-app <strong>Menu → Feedback</strong> option, which
+        opens the same GitHub issues page.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      Open Organizer is free software under GPL-3.0.
+    </p>
+    <p>
+      <a href="index.html">Home</a>
+      · <a href="https://github.com/arafathsohann/open-organizer">Source on GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('feedback-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var kindLabels = {
+      bug: 'Bug',
+      feature: 'Feature request',
+      sorting: 'Sorting mistake',
+      other: 'Feedback',
+    };
+
+    var kind = document.getElementById('kind').value;
+    var title = document.getElementById('title').value.trim();
+    var details = document.getElementById('details').value.trim();
+    var appVersion = document.getElementById('app-version').value.trim();
+
+    var issueTitle = '[' + kindLabels[kind] + '] ' + title;
+
+    var body = '**Details**\n' + details + '\n';
+    if (appVersion) {
+      body += '\n**App version / build**\n' + appVersion + '\n';
+    }
+
+    var url = 'https://github.com/arafathsohann/open-organizer/issues/new'
+      + '?title=' + encodeURIComponent(issueTitle)
+      + '&body=' + encodeURIComponent(body)
+      + '&labels=' + encodeURIComponent(kind === 'sorting' ? 'sorting' : kind);
+
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+</body>
+</html>
