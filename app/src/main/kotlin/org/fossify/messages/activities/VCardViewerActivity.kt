@@ -6,6 +6,7 @@ import android.os.Bundle
 import ezvcard.VCard
 import ezvcard.property.Email
 import ezvcard.property.Telephone
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.normalizePhoneNumber
 import org.fossify.commons.extensions.sendEmailIntent
 import org.fossify.commons.extensions.viewBinding
@@ -43,7 +44,7 @@ class VCardViewerActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.vcardAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.vcardAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
     }
 
     private fun setupOptionsMenu(vCardUri: Uri) {

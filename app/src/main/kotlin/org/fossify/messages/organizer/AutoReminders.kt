@@ -37,7 +37,7 @@ object AutoReminders {
     fun onMessage(context: Context, sender: String, body: String, receivedMillis: Long) {
         if (!isEnabled(context)) return
         val folder = ClassifierStore.classify(context, sender, body).folder
-        if (folder == OrganizerFolder.PROMOTIONS || folder == OrganizerFolder.SPAM) return
+        if (folder.isUnwanted) return
 
         val zone = ZoneId.systemDefault()
         val received = LocalDateTime.ofInstant(Instant.ofEpochMilli(receivedMillis), zone)

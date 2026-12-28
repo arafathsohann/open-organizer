@@ -3,6 +3,7 @@ package org.fossify.messages.activities
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.areSystemAnimationsEnabled
 import org.fossify.commons.extensions.beGoneIf
@@ -47,7 +48,7 @@ class RecycleBinConversationsActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.recycleBinAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.recycleBinAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
         loadRecycleBinConversations()
     }
 

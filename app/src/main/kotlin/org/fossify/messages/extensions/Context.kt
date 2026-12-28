@@ -76,6 +76,7 @@ import org.fossify.messages.models.Message
 import org.fossify.messages.models.MessageAttachment
 import org.fossify.messages.models.NamePhoto
 import org.fossify.messages.models.RecycleBinMessage
+import org.fossify.messages.organizer.ClassifierStore
 import org.xmlpull.v1.XmlPullParserException
 import java.io.FileNotFoundException
 import kotlin.time.Duration.Companion.minutes
@@ -1068,6 +1069,10 @@ fun Context.showReceivedMessageNotification(
     threadId: Long,
     bitmap: Bitmap?,
 ) {
+    // classify with the stored number, as the inbox does, so "Move to folder" choices apply
+    val sender = runCatching { conversationsDB.getConversationWithThreadId(threadId)?.phoneNumber }.getOrNull()
+    if (ClassifierStore.classify(this, sender ?: address, body).folder.isUnwanted) return
+
     Handler(Looper.getMainLooper()).post {
         notificationHelper.showMessageNotification(
             messageId = messageId,

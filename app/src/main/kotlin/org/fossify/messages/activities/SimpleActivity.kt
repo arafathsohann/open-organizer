@@ -1,9 +1,23 @@
 package org.fossify.messages.activities
 
+import android.os.Bundle
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.messages.R
+import org.fossify.messages.organizer.OrganizerTheme
 
 open class SimpleActivity : BaseSimpleActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        OrganizerTheme.apply(this)
+        super.onCreate(savedInstanceState)
+        theme.applyStyle(R.style.OrganizerThemeOverlay, true)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Commons sets its own theme again on resume
+        theme.applyStyle(R.style.OrganizerThemeOverlay, true)
+    }
+
     override fun getAppIconIDs() = arrayListOf(
         R.mipmap.ic_launcher_red,
         R.mipmap.ic_launcher_pink,

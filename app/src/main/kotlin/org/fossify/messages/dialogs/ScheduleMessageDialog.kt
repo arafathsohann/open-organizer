@@ -11,7 +11,6 @@ import com.google.android.material.timepicker.TimeFormat
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.getAlertDialogBuilder
-import org.fossify.commons.extensions.getDatePickerDialogTheme
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTimeFormat
 import org.fossify.commons.extensions.isDynamicTheme
@@ -102,7 +101,7 @@ class ScheduleMessageDialog(
         val dateSetListener = OnDateSetListener { _, y, m, d -> dateSet(y, m, d) }
         DatePickerDialog(
             activity,
-            activity.getDatePickerDialogTheme(),
+            0,
             dateSetListener,
             year,
             monthOfYear,
@@ -145,7 +144,7 @@ class ScheduleMessageDialog(
             val timeSetListener = OnTimeSetListener { _, hours, minutes -> timeSet(hours, minutes) }
             TimePickerDialog(
                 activity,
-                activity.getDatePickerDialogTheme(),
+                0,
                 timeSetListener,
                 hourOfDay,
                 minute,

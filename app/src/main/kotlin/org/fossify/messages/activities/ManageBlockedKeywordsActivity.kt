@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getTempFile
@@ -57,7 +58,7 @@ class ManageBlockedKeywordsActivity : SimpleActivity(), RefreshRecyclerViewListe
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.blockKeywordsAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.blockKeywordsAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
     }
 
     private fun setupOptionsMenu() {

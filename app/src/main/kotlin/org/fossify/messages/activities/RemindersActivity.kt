@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -35,7 +36,7 @@ class RemindersActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
         refresh()
     }
 

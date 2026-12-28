@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OrganizerModeOverlay" parent="ThemeOverlay.Material3.Dark">
+        <item name="actionOverflowMenuStyle">@style/TopPopupMenu.Overflow.Dark</item>
+        <!-- android.app.AlertDialog and the reminder date and time pickers -->
+        <item name="android:dialogTheme">@style/OrganizerPlatformDialog</item>
+        <item name="android:alertDialogTheme">@style/OrganizerPlatformDialog</item>
+    </style>
+
+    <style name="AppTheme.PopupMenuDarkStyle" parent="ThemeOverlay.AppCompat.Dark">
+        <item name="android:popupMenuStyle">@style/AppTheme.PopupMenuDark</item>
+    </style>
+
+    <style name="OrganizerPlatformDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/organizer_accent</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/OrganizerDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/OrganizerDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/OrganizerDialogButton</item>
+    </style>
+</resources>

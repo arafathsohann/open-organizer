@@ -337,6 +337,17 @@ class ThreadActivity : SimpleActivity() {
         }
     }
 
+    override fun finish() {
+        // opened from a notification or shortcut there is no inbox underneath, so open it
+        if (isTaskRoot && !isFinishing) {
+            startActivity(
+                Intent(this, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            )
+        }
+        super.finish()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         bus?.unregister(this)
@@ -474,12 +485,6 @@ class ThreadActivity : SimpleActivity() {
 
     private fun setupThread(callback: () -> Unit) {
         if (conversation == null && isLaunchedFromShortcut) {
-            if (isTaskRoot) {
-                Intent(this, MainActivity::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                    startActivity(this)
-                }
-            }
             finish()
             return
         }

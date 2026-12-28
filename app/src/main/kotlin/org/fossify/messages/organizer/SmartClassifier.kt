@@ -75,8 +75,9 @@ object SmartClassifier {
         val verification = OrganizerFolderClassifier.isVerification(body)
 
         data.yourSenders[key]?.let {
-            // never tuck a login code away with the offers
-            if (!(verification && it == OrganizerFolder.PROMOTIONS)) return Verdict(it, 100, VerdictReason.YOUR_CHOICE)
+            // never tuck a login code or a money alert away with the offers: banks and wallets send both
+            val important = verification || OrganizerFolderClassifier.isMoneyMovement(body)
+            if (!(important && it == OrganizerFolder.PROMOTIONS)) return Verdict(it, 100, VerdictReason.YOUR_CHOICE)
         }
 
         // checked before the code rule, since scams often mention a "verification"

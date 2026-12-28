@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.text.InputType
 import android.widget.EditText
 import androidx.activity.result.contract.ActivityResultContracts
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
@@ -55,7 +56,7 @@ class EncryptedBackupActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
         refresh()
     }
 

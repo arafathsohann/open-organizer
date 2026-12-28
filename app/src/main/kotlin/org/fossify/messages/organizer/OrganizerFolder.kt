@@ -3,7 +3,12 @@ package org.fossify.messages.organizer
 import java.text.Normalizer
 
 /** Inbox grouping based on the latest message preview. It never changes message storage. */
-enum class OrganizerFolder { ALL, PERSONAL, TRANSACTIONS, PROMOTIONS, SPAM, STARRED }
+enum class OrganizerFolder {
+    ALL, PERSONAL, TRANSACTIONS, PROMOTIONS, SPAM, STARRED;
+
+    /** Offers and scams: no notification, no reminder, not counted as money. */
+    val isUnwanted get() = this == PROMOTIONS || this == SPAM
+}
 
 object OrganizerFolderClassifier {
     // Bangla is matched without \b, which does not work reliably around vowel signs, and so that
@@ -34,6 +39,8 @@ object OrganizerFolderClassifier {
     fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)
 
     fun isVerification(preview: String) = verification.containsMatchIn(normalize(preview))
+
+    fun isMoneyMovement(preview: String) = moneyMovement.containsMatchIn(normalize(preview))
 
     fun classify(preview: String): OrganizerFolder {
         val text = normalize(preview)

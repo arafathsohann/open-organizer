@@ -2,6 +2,7 @@ package org.fossify.messages.activities
 
 import android.os.Bundle
 import android.provider.Telephony
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.showErrorToast
@@ -12,6 +13,7 @@ import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivityOrganizerListBinding
 import org.fossify.messages.organizer.BottomBar
+import org.fossify.messages.organizer.ClassifierStore
 import org.fossify.messages.organizer.FinanceSummary
 import org.fossify.messages.organizer.Insight
 import org.fossify.messages.organizer.InsightExtractor
@@ -52,7 +54,7 @@ class InsightsActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.organizerAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
         load()
     }
 
@@ -75,6 +77,7 @@ class InsightsActivity : SimpleActivity() {
             var scanned = 0
             while (it.moveToNext() && scanned++ < MAX_SCANNED) {
                 val body = it.getString(1) ?: continue
+                if (ClassifierStore.classify(this, it.getString(0).orEmpty(), body).folder.isUnwanted) continue
                 val received = LocalDateTime.ofInstant(Instant.ofEpochMilli(it.getLong(2)), ZoneId.systemDefault())
                 val insight = InsightExtractor.extract(body, received) ?: continue
                 if (financeOnly && insight.type != InsightType.TRANSACTION) continue

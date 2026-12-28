@@ -9,6 +9,7 @@ import android.media.RingtoneManager
 import android.os.Bundle
 import android.provider.Settings
 import androidx.core.content.res.ResourcesCompat
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
@@ -71,7 +72,7 @@ class ConversationDetailsActivity : SimpleActivity() {
 
     override fun onResume() {
         super.onResume()
-        setupTopAppBar(binding.conversationDetailsAppbar, NavigationIcon.Arrow)
+        setupTopAppBar(binding.conversationDetailsAppbar, NavigationIcon.Arrow, topBarColor = getProperBackgroundColor())
         updateTextColors(binding.conversationDetailsHolder)
 
         val primaryColor = getProperPrimaryColor()

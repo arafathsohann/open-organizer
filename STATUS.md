@@ -1,6 +1,6 @@
 # STATUS.md
 
-**Updated:** 26 December 2026
+**Updated:** 28 December 2026
 
 Source of truth for what actually exists in this fork right now. Update this file in
 the same turn as any change that adds, removes, or finishes a feature — see
@@ -80,6 +80,13 @@ the same turn as any change that adds, removes, or finishes a feature — see
 - **Automatic reminders**: new SMS with a future appointment, bill due date, travel
   time or dated shipment creates a reminder. On by default; switch in Reminders.
   Promotions and spam are skipped. SMS only, not MMS or existing messages.
+- **Quiet promotions and spam** (`OrganizerFolder.isUnwanted`): new SMS and MMS sorted into
+  Promotions or Spam raise no notification; Personal and Transactions do. They also get no
+  automatic reminder and are left out of Insights and Finance. A wrongly sorted message is
+  therefore silent until you use Move to folder.
+- **Back from a conversation** opened by a notification or shortcut goes to the inbox
+  instead of leaving the app (`ThreadActivity.finish`). Checked on LDPlayer 9 by opening
+  the screen directly, not by tapping a real notification.
 - **Translation**: uses your own server when one is set up, otherwise a translator app.
 - **Self-hosted server** (`backend/`, optional): translation through LibreTranslate,
   correction collection, and sorting lists built with `train.py`. Menu → My server.
@@ -123,18 +130,26 @@ the same turn as any change that adds, removes, or finishes a feature — see
   issues). Reminders moved from the menu to the bottom bar.
 - **Search**: rounded search field; result text is now readable in the light inbox.
 
+- **One palette on every screen** (`organizer/OrganizerTheme.kt`, applied in
+  `SimpleActivity`): conversations, settings, menus, dialogs and the other screens use the
+  inbox colors and follow the system's light or dark mode, with flat headers. This
+  replaces Fossify's color customization, so "Customize colors" is hidden in Settings.
+  Checked in light and dark on LDPlayer 9 (inbox, conversation, menus, Reminders,
+  Settings, several dialogs), and the reminder and scheduled message date and time
+  pickers in dark. Not checked on Android 12 or later, or the Gplay and release builds.
+
 ## Not yet implemented
 
 Compared with SMS Organizer 1304.0.1, read from its screens on 26 December 2026:
 
 - Message rules: auto-delete old OTP, promotional and blocked messages.
-- Notification switches for promotional, OTP and reminder messages, and lock screen wake.
+- Notification switches for promotional (always off for now), OTP and reminder messages,
+  and lock screen wake.
 - Swipe actions: change tabs on swipe, or left to mark read and right to move.
 - Unread-only filter; reminder history; choosing the SIM phone number.
-- Named themes (Ours has Fossify's color customization), a quick replies switch, and
+- Named themes or color customization, a quick replies switch, and
   swapping the bottom bar positions.
 - A blocked *messages* folder.
-- The conversation screen still uses Fossify's colors, not the inbox palette.
 - Hindi keyword rules, and translations of the organizer's own screen text.
 
 Everything else in the target feature set is still just Fossify's stock behavior, or
@@ -149,6 +164,10 @@ absent:
   taken from Microsoft SMS Organizer (its `.model` files are also encrypted).
 
 ## Build/test status
+
+**28 December 2026:** version 1.0.0 (28). Signed Foss release built, unit tests passed. On
+LDPlayer 9 the release APK opened the inbox, a conversation and back, Finance, Reminders and
+the menu without a crash. New notification rules not checked on a device; Gplay not built.
 
 **26 December 2026, later:** Foss debug build and unit tests passed. On LDPlayer 9:
 bottom bar, Finance totals, search, Mark all as read, Blocked, sending an SMS (shows

@@ -17,3 +17,6 @@ fastlane/report.xml
 
 # Personal SMS export and labels. Never commit.
 /private-data/
+
+# Release files
+dist/

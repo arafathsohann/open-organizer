@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Fossify's base themes are dark, so dialogs and widgets need this to follow the system -->
+    <style name="OrganizerModeOverlay" parent="ThemeOverlay.Material3.Light">
+        <item name="actionOverflowMenuStyle">@style/TopPopupMenu.Overflow.Light</item>
+        <!-- android.app.AlertDialog and the reminder date and time pickers -->
+        <item name="android:dialogTheme">@style/OrganizerPlatformDialog</item>
+        <item name="android:alertDialogTheme">@style/OrganizerPlatformDialog</item>
+    </style>
+
+    <!-- replaces Fossify's style, which it picks for any custom theme; dark again in values-night -->
+    <style name="AppTheme.PopupMenuDarkStyle" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:popupMenuStyle">@style/AppTheme.PopupMenuLight</item>
+    </style>
+
+    <style name="OrganizerThemeOverlay" parent="OrganizerModeOverlay">
+        <item name="android:textColor">@color/organizer_ink</item>
+        <item name="colorSurface">@color/organizer_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/organizer_surface</item>
+        <item name="colorPrimary">@color/organizer_accent</item>
+        <item name="colorAccent">@color/organizer_accent</item>
+        <item name="android:colorAccent">@color/organizer_accent</item>
+        <item name="colorControlActivated">@color/organizer_accent</item>
+    </style>
+
     <style name="OrganizerInboxToolbar" parent="ThemeOverlay.AppCompat">
         <item name="colorControlNormal">@color/organizer_ink</item>
         <item name="android:textColorPrimary">@color/organizer_ink</item>
@@ -26,5 +49,16 @@
         <item name="android:singleLine">true</item>
         <item name="android:textColor">@color/organizer_folder_text</item>
         <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="OrganizerPlatformDialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/organizer_accent</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/OrganizerDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/OrganizerDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/OrganizerDialogButton</item>
+    </style>
+
+    <style name="OrganizerDialogButton" parent="android:Widget.Material.Button.Borderless.Small">
+        <item name="android:textColor">@color/organizer_accent</item>
     </style>
 </resources>
